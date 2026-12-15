@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-15T17:12:35.406792+00:00",
+  "model_weights": "models/items/items_detector.pt",
+  "weights_sha256": "80d0a2b41dcc15e7b8464e904e934cf97b1dd0c18a1ecee9d85c542317f9545a",
+  "dataset_manifest_sha256": "9992f7a35772b5160148a7cb90a55549586de936dde623382a9a0d8bd2268f7e",
+  "imgsz": 512,
+  "iou_nms": 0.5,
+  "classes": {
+    "0": {
+      "name": "firearm_ammo",
+      "policy": "block",
+      "conf": 0.35
+    },
+    "1": {
+      "name": "narcotics_risk",
+      "policy": "block",
+      "conf": 0.5
+    },
+    "2": {
+      "name": "blade_weapon",
+      "policy": "review",
+      "conf": 0.7
+    },
+    "3": {
+      "name": "license_plate",
+      "policy": "pii_auto_blur",
+      "conf": 0.25
+    },
+    "4": {
+      "name": "vin_frame_serial",
+      "policy": "pii_auto_blur",
+      "conf": 0.25
+    },
+    "5": {
+      "name": "key_biting",
+      "policy": "pii_auto_blur",
+      "conf": 0.25
+    },
+    "6": {
+      "name": "document_pii",
+      "policy": "pii_auto_blur",
+      "conf": 0.25
+    }
+  }
+}
