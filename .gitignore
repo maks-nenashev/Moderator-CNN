@@ -16,17 +16,20 @@ __pycache__/
 *.py[cod]
 venv/
 .env
+SNAPSHOT.md
 
 # Model Weights & Artifacts
 weights/
 *.pth
 *.pt
+!models/items/items_detector.pt
 *.onnx
 *.zip
 *.bin
 *.engine
 runs/
 models/dog/
+
 
 # Кэши индексов и временные сериализованные файлы
 *.pkl

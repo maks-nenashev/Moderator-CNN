@@ -16,7 +16,21 @@ warnings.filterwarnings("ignore", category=UserWarning, message=".*xFormers.*")
 warnings.filterwarnings("ignore", category=UserWarning, module=".*mobile_sam.*")
 warnings.filterwarnings("ignore", category=UserWarning, message=".*Overwriting.*in registry.*")
 
-app = FastAPI(title="FindWay Master AI Engine", version="2.0.0")
+from app.core.startup import (
+    StartupDashboard,
+    configure_virs_logging,
+    insightface_diagnostics,
+)
+
+app = FastAPI(
+    title="FindWay Master AI Engine",
+    version="2.0.0",
+)
+
+startup = StartupDashboard()
+startup.header(app.version)
+
+configure_virs_logging()
 
 # --- Настройки путей ---
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -50,46 +64,120 @@ else:
 
 model.load_state_dict(torch.load(active_weights, map_location="cpu"))
 model.eval()
-print(f"✅ Moderator Model SUCCESS: Loaded from {active_weights}")
+startup.engine(
+    "01 Content Safety",
+    "EfficientNet-B0",
+)
 
 # --- Блок 2: Человеческая биометрия ---
 try:
-    face_app = FaceAnalysis(name="buffalo_s", root=str(WEIGHTS_DIR), providers=["CPUExecutionProvider"])
-    face_app.prepare(ctx_id=-1, det_size=(640, 640))
-    print("✅ Face Engine: Activated (Threshold: 0.4)")
+    with insightface_diagnostics():
+
+        face_app = FaceAnalysis(
+            name="buffalo_s",
+            root=str(WEIGHTS_DIR),
+            providers=["CPUExecutionProvider"],
+        )
+
+        face_app.prepare(
+            ctx_id=-1,
+            det_size=(640, 640),
+        )
+
+    startup.engine(
+        "02 Face Biometrics",
+        "InsightFace Buffalo-S",
+    )
 except Exception as e:
-    print(f"❌ Face Engine Error: {e}")
+    startup.failure(
+        "02 Face Biometrics",
+        "InsightFace Buffalo-S",
+        e,
+    )
 
 # --- Блок 3: Собачья биометрия ---
 dog_service = None
 try:
     from app.services.dog_biometrics_service import DogBiometricsService
     dog_service = DogBiometricsService(yolo_weights_path=str(DOG_YOLO_WEIGHTS))
-    print("✅ Dog Biometrics Engine: Activated (DINOv2 ViT-S/14 384D)")
+    startup.engine(
+        "03 Dog Biometrics",
+        "DINOv2 ViT-S/14 | 384D",
+    )
 except Exception as e:
-    print(f"❌ Dog Biometrics Engine Error: {e}")
+    startup.failure(
+        "03 Dog Biometrics",
+        "DINOv2 ViT-S/14 | 384D",
+        e,
+    )
 
 # --- Блок 4: Кошачья биометрия ---
 cat_service = None
 try:
     from app.services.cat_biometrics_service import CatBiometricsService
     cat_service = CatBiometricsService(yolo_weights_path=str(CAT_YOLO_WEIGHTS))
-    print("✅ Cat Biometrics Engine: Activated (DINOv2 ViT-S/14 384D)")
+    startup.engine(
+        "04 Cat Biometrics",
+        "DINOv2 ViT-S/14 | 384D",
+    )
 except Exception as e:
-    print(f"❌ Cat Biometrics Engine Error: {e}")
+    startup.failure(
+        "04 Cat Biometrics",
+        "DINOv2 ViT-S/14 | 384D",
+        e,
+    )
 
 # --- Блок 5: Лошадиная биометрия ---
 horse_service = None
 try:
     from app.services.horse_cascade_service import HorseCascadeService
     horse_service = HorseCascadeService(detector_path=str(HORSE_YOLO_WEIGHTS), top_k=3, match_threshold=14)
-    print("✅ Horse Biometrics Engine: Activated (Tight Crop 15%, DINOv2 + LoFTR Th=14)")
+    startup.engine(
+        "05 Horse Biometrics",
+        "DINOv2 + LoFTR",
+    )
 except Exception as e:
-    print(f"❌ Horse Biometrics Engine Error: {e}")
+    startup.failure(
+        "05 Horse Biometrics",
+        "DINOv2 + LoFTR",
+        e,
+    )
 
 # Подключение единого роутера биометрии
 from app.api.v1.endpoints.biometrics import router as biometrics_router
 app.include_router(biometrics_router, prefix="/api/v1", tags=["Biometrics"])
+
+# ============================================================
+# FINDWAY VIRS — Visual Instance Retrieval System v1.0
+# ============================================================
+#
+# Independent model registry and runtime lifecycle.
+# Model loading is deferred until the first inference request.
+# Request protection applies exclusively to VIRS endpoints.
+# Existing CNN and biometrics services remain unchanged.
+
+from app.items.router import router as virs_router
+from app.items.middleware import VIRSBodyLimitMiddleware
+
+app.include_router(
+    virs_router,
+    prefix="/api/v1",
+)
+
+app.add_middleware(
+    VIRSBodyLimitMiddleware,
+)
+
+# Register VIRS without loading inference models.
+startup.engine(
+    "06 Visual Retrieval",
+    "YOLOv8n + DINOv2 + SIFT",
+    status="STANDBY",
+)
+
+startup.virs_configuration()
+
+
 
 preprocess = transforms.Compose([
     transforms.Resize((224, 224)),
@@ -152,6 +240,10 @@ async def recognize_faces(file: UploadFile = File(...)):
         return {"faces_found": len(results), "data": results}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+# All engine registrations and API declarations completed.
+startup.complete()
+
 
 if __name__ == "__main__":
     import uvicorn
