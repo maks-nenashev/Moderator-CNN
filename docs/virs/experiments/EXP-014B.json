@@ -1,0 +1,67 @@
+{
+  "experiment_id": "EXP-014B",
+  "experiment": "Real asynchronous governed indexing",
+  "timestamp_utc": "2026-12-20T20:36:36Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "queue": "virs_indexing",
+    "adapter": "ActiveJob AsyncAdapter",
+    "worker_threads": 1,
+    "endpoint": "http://127.0.0.1:8001",
+    "database": "PostgreSQL"
+  },
+  "category": "bicycle",
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "embedding_dimensions": 384,
+  "observations": [
+    {
+      "job_id": "3edf3910-652b-4077-9d1f-22b678e10ee0",
+      "queue": "virs_indexing",
+      "thread_id": 22620,
+      "execution_ms": 0.331298828125,
+      "exception": null,
+      "total_latency_ms": 28.441365997423418,
+      "scenario": "disabled"
+    },
+    {
+      "job_id": "f3ec60bc-8c4e-4cff-83f9-9f7696af2a2d",
+      "queue": "virs_indexing",
+      "thread_id": 22620,
+      "execution_ms": 351.34326171875,
+      "exception": null,
+      "total_latency_ms": 357.0274689991493,
+      "scenario": "normal_indexing"
+    },
+    {
+      "job_id": "d50e9ea7-ffbd-41f3-ae0f-6f16baaae167",
+      "queue": "virs_indexing",
+      "thread_id": 22620,
+      "execution_ms": 212.522705078125,
+      "exception": null,
+      "total_latency_ms": 223.08421799971256,
+      "scenario": "repeated_indexing"
+    }
+  ],
+  "checks": {
+    "feature_flag_protection": true,
+    "asynchronous_execution": true,
+    "real_inference": true,
+    "persistent_signature": true,
+    "persistent_approval": true,
+    "source_integrity": true,
+    "idempotency": true,
+    "cleanup": true
+  },
+  "automatic_indexing_after_experiment": false,
+  "limitations": [
+    "Single known safe reference image",
+    "Single local Rails process",
+    "Non-durable development queue",
+    "Controlled temporary committed attachment",
+    "Existing Thing lifecycle callbacks not exercised",
+    "Production queue adapter not evaluated",
+    "Concurrent ML indexing not evaluated"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,85 @@
+{
+  "experiment_id": "EXP-015",
+  "experiment": "Event-driven lifecycle integration",
+  "timestamp_utc": "2026-12-20T22:00:27Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "database": "PostgreSQL",
+    "queue": "virs_indexing",
+    "adapter": "ActiveJob TestAdapter",
+    "endpoint": "http://127.0.0.1:8001"
+  },
+  "category": "bicycle",
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "experimental_attachments": 2,
+  "observations": {
+    "disabled": {
+      "attachment_ids": [],
+      "queue_names": [],
+      "timing_ms": 60.38004800211638
+    },
+    "successful": {
+      "attachment_ids": [
+        1235,
+        1417,
+        1418
+      ],
+      "queue_names": [
+        "virs_indexing"
+      ],
+      "timing_ms": 55.35728600079892
+    },
+    "outcome_:error": {
+      "attachment_ids": [],
+      "queue_names": [],
+      "timing_ms": 6.236533998162486
+    },
+    "outcome_:banned": {
+      "attachment_ids": [],
+      "queue_names": [],
+      "timing_ms": 5.8294990012655035
+    },
+    "outcome_nil": {
+      "attachment_ids": [],
+      "queue_names": [],
+      "timing_ms": 5.949955004325602
+    },
+    "repeated": {
+      "attachment_ids": [
+        1235
+      ],
+      "queue_names": [
+        "virs_indexing"
+      ],
+      "timing_ms": 25.478466995991766
+    },
+    "unpublished": {
+      "attachment_ids": [],
+      "queue_names": [],
+      "timing_ms": 10.402616004284937
+    }
+  },
+  "checks": {
+    "feature_flag": true,
+    "event_routing": true,
+    "multiple_attachments": true,
+    "dedicated_queue": true,
+    "moderation_outcome_protection": true,
+    "real_indexing": true,
+    "indexed_attachment_exclusion": true,
+    "publication_protection": true,
+    "cleanup": true
+  },
+  "limitations": [
+    "Controlled legacy CNN outcomes",
+    "Real VIRS inference with local CNN",
+    "Two attachments derived from one reference image",
+    "Existing development Thing used as transactional fixture",
+    "Queued jobs captured but not executed by the test adapter",
+    "Existing Thing may contain other pending images",
+    "Concurrent lifecycle events not evaluated",
+    "Production queue durability not evaluated"
+  ],
+  "status": "passed"
+}

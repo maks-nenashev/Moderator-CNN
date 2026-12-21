@@ -1,0 +1,64 @@
+{
+  "experiment_id": "EXP-007",
+  "experiment": "Rails-to-FastAPI transport integration",
+  "timestamp_utc": "2026-12-20T19:27:03Z",
+  "environment": {
+    "ruby": "3.3.0",
+    "rails": "7.0.8.7",
+    "endpoint": "http://127.0.0.1:8001",
+    "transport": "real_local_tcp"
+  },
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "embedding_dimensions": 384,
+  "sequential_requests": 10,
+  "latency_ms": {
+    "observations": [
+      135.20683299429948,
+      126.95896499644732,
+      128.08854499598965,
+      126.94304400065448,
+      126.38985100056743,
+      126.02971200249158,
+      131.28550599503797,
+      125.8400939987041,
+      127.4978400033433,
+      127.10958699608454
+    ],
+    "mean": 128.13499769836199,
+    "minimum": 125.8400939987041,
+    "maximum": 135.20683299429948
+  },
+  "maximum_embedding_difference": 0.0,
+  "concurrent_requests": [
+    {
+      "outcome": "capacity_rejected",
+      "latency_ms": 12.157081997429486
+    },
+    {
+      "outcome": "capacity_rejected",
+      "latency_ms": 11.860402002639603
+    },
+    {
+      "outcome": "processed",
+      "latency_ms": 137.4141950000194
+    },
+    {
+      "outcome": "capacity_rejected",
+      "latency_ms": 9.676843998022377
+    }
+  ],
+  "concurrent_outcomes": {
+    "capacity_rejected": 3,
+    "processed": 1
+  },
+  "error_classification": "passed",
+  "recovery": "passed",
+  "persistence_tested": false,
+  "limitations": [
+    "Single reference image",
+    "Single host",
+    "Warm inference runtime",
+    "Small preliminary workload"
+  ],
+  "status": "passed"
+}

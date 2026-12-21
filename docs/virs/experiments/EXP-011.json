@@ -1,0 +1,90 @@
+{
+  "experiment_id": "EXP-011",
+  "experiment": "Full visual instance retrieval cascade",
+  "timestamp_utc": "2026-12-20T19:55:01Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "endpoint": "http://127.0.0.1:8001",
+    "database": "PostgreSQL",
+    "storage": "local_disk"
+  },
+  "input_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "category": "bicycle",
+  "fixture_count": 7,
+  "eligible_count": 6,
+  "retrieved_count": 6,
+  "verification_attempted_count": 5,
+  "unavailable_count": 0,
+  "returned_count": 5,
+  "timing_ms": {
+    "analysis": 125.41707699710969,
+    "retrieval": 6.070953000744339,
+    "verification": 3085.3623100047116,
+    "total": 3217.156575003173
+  },
+  "end_to_end_ms": 3217.1762409998337,
+  "observations": [
+    {
+      "rank": 1,
+      "fixture": "original",
+      "retrieval_cosine": 1.0,
+      "verification_cosine": 0.9999999999999999,
+      "inliers": 1773,
+      "inlier_ratio": 1.0,
+      "reprojection_error": 0.0
+    },
+    {
+      "rank": 2,
+      "fixture": "original_copy",
+      "retrieval_cosine": 1.0,
+      "verification_cosine": 0.9999999999999999,
+      "inliers": 1773,
+      "inlier_ratio": 1.0,
+      "reprojection_error": 0.0
+    },
+    {
+      "rank": 3,
+      "fixture": "resized",
+      "retrieval_cosine": 0.999890506261023,
+      "verification_cosine": 0.9998904428603166,
+      "inliers": 563,
+      "inlier_ratio": 0.9690189328743546,
+      "reprojection_error": 0.16396170854568481
+    },
+    {
+      "rank": 4,
+      "fixture": "resized_copy",
+      "retrieval_cosine": 0.999890506261023,
+      "verification_cosine": 0.9998904428603166,
+      "inliers": 563,
+      "inlier_ratio": 0.9690189328743546,
+      "reprojection_error": 0.16396170854568481
+    },
+    {
+      "rank": 5,
+      "fixture": "darker",
+      "retrieval_cosine": 0.9973866939544749,
+      "verification_cosine": 0.9973866196011973,
+      "inliers": 1384,
+      "inlier_ratio": 0.9949676491732566,
+      "reprojection_error": 0.04201628267765045
+    }
+  ],
+  "controls": {
+    "empty_scope": "no_candidates",
+    "negative_image": "not_detected",
+    "ineligible_candidate_excluded": true
+  },
+  "limitations": [
+    "Single reference image and derived transformations",
+    "Repeated images used to exercise verification budget",
+    "No independent physical bicycle identities",
+    "Small experimental gallery",
+    "Sequential geometric verification",
+    "Transactional development fixtures",
+    "No calibrated identity threshold"
+  ],
+  "cleanup": "passed",
+  "status": "passed"
+}

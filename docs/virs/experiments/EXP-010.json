@@ -1,0 +1,178 @@
+{
+  "experiment_id": "EXP-010",
+  "experiment": "Global and geometric evidence integration",
+  "timestamp_utc": "2026-12-20T19:45:35Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "endpoint": "http://127.0.0.1:8001",
+    "transport": "real_local_tcp"
+  },
+  "input_sha256": {
+    "original": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+    "resized": "7417603f698c60841995096fec9f512589333147bbae1d53dcc48445a51389d8",
+    "darker": "4fbbfb279dacfd24957ff04c8f8bcd1819c1bee3569d764bc6684bc44c86f872",
+    "rotated": "58e339e7d0c5e6487ec2f641541fbe6cdcae1d5239ed7f36c12999807c9b22cd",
+    "blank": "0f54b60a8f12bfb5fbea2fd4c645af5cdcba25f83b8f00ed0ef3e7418ff23e6a"
+  },
+  "reference_experiment": "EXP-009",
+  "maximum_cosine_difference": 0.00000007435327753491094,
+  "positive_pairs": 4,
+  "geometry_established": 4,
+  "negative_controls": 1,
+  "positive_latency_ms": {
+    "mean": 662.1260302508745,
+    "minimum": 565.0679130048957,
+    "maximum": 726.2422409985447
+  },
+  "observations": [
+    {
+      "image": "original",
+      "status": "processed",
+      "latency_ms": 726.2422409985447,
+      "cosine_similarity": 0.9999999999999999,
+      "geometry": {
+        "algorithm": "sift_ransac_homography",
+        "keypoints_a": 1773,
+        "keypoints_b": 1773,
+        "tentative_matches": 1773,
+        "inliers_count": 1773,
+        "inlier_ratio": 1.0,
+        "reprojection_error": 0.0,
+        "geometry_estimated": true
+      },
+      "pipeline_timing": {
+        "decode_ms": 25.640681997174397,
+        "detection_ms": 108.88371600594837,
+        "preprocessing_ms": 0.7868699976825155,
+        "embedding_ms": 109.32896700251149,
+        "verification_ms": 469.653924999875,
+        "ocr_ms": 0.0,
+        "total_ms": 714.3518570010201
+      },
+      "warnings": [],
+      "retrieval_cosine": 1.0,
+      "cosine_difference": 1.1102230246251565e-16
+    },
+    {
+      "image": "resized",
+      "status": "processed",
+      "latency_ms": 565.0679130048957,
+      "cosine_similarity": 0.9998904428603166,
+      "geometry": {
+        "algorithm": "sift_ransac_homography",
+        "keypoints_a": 1773,
+        "keypoints_b": 1062,
+        "tentative_matches": 581,
+        "inliers_count": 563,
+        "inlier_ratio": 0.9690189328743546,
+        "reprojection_error": 0.16396170854568481,
+        "geometry_estimated": true
+      },
+      "pipeline_timing": {
+        "decode_ms": 17.340822996629868,
+        "detection_ms": 105.52367999480339,
+        "preprocessing_ms": 0.5874370035598986,
+        "embedding_ms": 107.36281399294967,
+        "verification_ms": 322.0278570006485,
+        "ocr_ms": 0.0,
+        "total_ms": 552.8929060019436
+      },
+      "warnings": [],
+      "retrieval_cosine": 0.999890506261023,
+      "cosine_difference": 0.00000006340070646260187
+    },
+    {
+      "image": "darker",
+      "status": "processed",
+      "latency_ms": 681.8322440012707,
+      "cosine_similarity": 0.9973866196011973,
+      "geometry": {
+        "algorithm": "sift_ransac_homography",
+        "keypoints_a": 1773,
+        "keypoints_b": 1618,
+        "tentative_matches": 1391,
+        "inliers_count": 1384,
+        "inlier_ratio": 0.9949676491732566,
+        "reprojection_error": 0.04201628267765045,
+        "geometry_estimated": true
+      },
+      "pipeline_timing": {
+        "decode_ms": 17.89573999849381,
+        "detection_ms": 121.8173709930852,
+        "preprocessing_ms": 0.7659610055270605,
+        "embedding_ms": 109.15041599946562,
+        "verification_ms": 426.9693040041602,
+        "ocr_ms": 0.0,
+        "total_ms": 676.6523999976926
+      },
+      "warnings": [],
+      "retrieval_cosine": 0.9973866939544749,
+      "cosine_difference": 0.00000007435327753491094
+    },
+    {
+      "image": "rotated",
+      "status": "processed",
+      "latency_ms": 675.3617229987867,
+      "cosine_similarity": 0.979142980233893,
+      "geometry": {
+        "algorithm": "sift_ransac_homography",
+        "keypoints_a": 1773,
+        "keypoints_b": 1904,
+        "tentative_matches": 936,
+        "inliers_count": 907,
+        "inlier_ratio": 0.969017094017094,
+        "reprojection_error": 0.14945712685585022,
+        "geometry_estimated": true
+      },
+      "pipeline_timing": {
+        "decode_ms": 15.19731999724172,
+        "detection_ms": 106.83179699844914,
+        "preprocessing_ms": 0.8098120015347376,
+        "embedding_ms": 109.95471000933321,
+        "verification_ms": 434.98746699333424,
+        "ocr_ms": 0.0,
+        "total_ms": 667.8224139977829
+      },
+      "warnings": [],
+      "retrieval_cosine": 0.9791430234909128,
+      "cosine_difference": 0.00000004325701974394747
+    },
+    {
+      "image": "blank",
+      "status": "insufficient_evidence",
+      "latency_ms": 183.63875499926507,
+      "cosine_similarity": null,
+      "geometry": null,
+      "pipeline_timing": {
+        "decode_ms": 13.618593002320267,
+        "detection_ms": 107.68158500286518,
+        "preprocessing_ms": 0.3977329979534261,
+        "embedding_ms": 55.187793004733976,
+        "verification_ms": 0.008665992936585099,
+        "ocr_ms": 0.0,
+        "total_ms": 176.93393299850868
+      },
+      "warnings": [
+        "candidate:bicycle_not_detected",
+        "candidate:not_detected"
+      ]
+    }
+  ],
+  "checks": {
+    "source_images_preserved": true,
+    "retrieval_similarity_consistency": true,
+    "identical_image_geometry": true,
+    "negative_control": true,
+    "runtime_recovery": true
+  },
+  "limitations": [
+    "All positive pairs derive from one reference image",
+    "No independent physical bicycle identities",
+    "Blank image is a synthetic negative control",
+    "Pair response does not return input checksums",
+    "No calibrated identity decision threshold",
+    "No real-world false acceptance rate evaluation"
+  ],
+  "status": "passed"
+}
