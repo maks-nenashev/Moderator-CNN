@@ -4,7 +4,7 @@ import shutil
 import random
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = BASE_DIR / "datasets" / "horse" / "detection" / "raw"
 OUT_DIR = BASE_DIR / "datasets" / "horse" / "detection" / "prepared"
 

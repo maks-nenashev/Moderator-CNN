@@ -78,8 +78,8 @@ def test_factory_preloads_required_models(registry):
     assert isinstance(pipeline, VIRSPipeline)
 
     assert registry.get_model.call_args_list == [
-        call(DEFAULT_CONFIG.detection.model_id),
-        call(DEFAULT_CONFIG.embedding.model_id),
+        call(model_id)
+        for model_id, _ in expected_model_loaders()
     ]
 
 
@@ -90,14 +90,8 @@ def test_factory_registers_required_loaders(registry):
     )
 
     assert registry.register_loader.call_args_list == [
-        call(
-            DEFAULT_CONFIG.detection.model_id,
-            pipeline_module.load_yolo_model,
-        ),
-        call(
-            DEFAULT_CONFIG.embedding.model_id,
-            pipeline_module.load_dinov2_model,
-        ),
+        call(model_id, loader)
+        for model_id, loader in expected_model_loaders()
     ]
 
 
@@ -156,7 +150,7 @@ def test_runtime_ready_after_preloading(registry):
     assert runtime.snapshot().state == RuntimeState.READY
     assert runtime.get_pipeline() is pipeline
 
-    assert registry.get_model.call_count == 2
+    assert registry.get_model.call_count == len(expected_model_loaders())
 
 
 def test_runtime_failed_after_preloading_error(registry):
@@ -179,3 +173,28 @@ def test_runtime_failed_after_preloading_error(registry):
 
     with pytest.raises(RuntimeUnavailableError):
         runtime.get_pipeline()
+
+
+def expected_model_loaders():
+    """Expected model registry contract for each ReID profile."""
+    from app.items.config import ACTIVE_BICYCLE_REID
+    from app.items.extractors.embedding import load_bicycle_projection
+
+    loaders = [
+        (
+            DEFAULT_CONFIG.detection.model_id,
+            pipeline_module.load_yolo_model,
+        ),
+        (
+            DEFAULT_CONFIG.embedding.model_id,
+            pipeline_module.load_dinov2_model,
+        ),
+    ]
+
+    if ACTIVE_BICYCLE_REID == "projection_v1":
+        loaders.append((
+            "findway_bicycle_reid_v1",
+            load_bicycle_projection,
+        ))
+
+    return loaders

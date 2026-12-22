@@ -23,11 +23,11 @@ def main():
     try:
         download_file(url, zip_path)
         with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-            zip_ref.extractall("data/tmp_data")
+            zip_ref.extractall("runs/content_safety/tmp_data")
         
         # Переносим (пути внутри архива)
-        os.system("mv data/tmp_data/data/train/porn/* datasets/content_safety/train/explicit/ 2>/dev/null")
-        os.system("mv data/tmp_data/data/train/neutral/* datasets/content_safety/train/safe/ 2>/dev/null")
+        os.system("mv runs/content_safety/tmp_data/data/train/porn/* datasets/content_safety/train/explicit/ 2>/dev/null")
+        os.system("mv runs/content_safety/tmp_data/data/train/neutral/* datasets/content_safety/train/safe/ 2>/dev/null")
         
         print("✅ Explicit и Safe заполнены.")
     except Exception as e:
