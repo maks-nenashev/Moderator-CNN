@@ -1,5 +1,4 @@
-# Права на выполнение: chmod +x deploy.sh        ./deploy.sh  
-#!/bin/bash)
+#!/usr/bin/env bash
 set -euo pipefail
 
 # ------------------------------------------------------------------------------
@@ -57,13 +56,12 @@ for file in Dockerfile docker-compose.yml requirements.txt; do
     fi
 done
 
-if [[ -n "$(git status --porcelain)" ]]; then
-    log_error "Git working tree is not clean."
-    log_error "Commit local changes before production deployment."
-    exit 1
-fi
-
 COMMIT_ID="$(git rev-parse --short HEAD)"
+
+if [[ -n "$(git status --porcelain)" ]]; then
+    log_warn "Deploying local uncommitted changes."
+    COMMIT_ID="${COMMIT_ID}+dirty"
+fi
 
 log_info "Deployment revision: $COMMIT_ID"
 
@@ -144,6 +142,8 @@ rsync -avz \
     --delay-updates \
     --human-readable \
     -e "$RSYNC_SSH" \
+    --exclude='/weights/pretrained/' \
+    --exclude='/weights/research_baselines/' \
     --exclude='/datasets/' \
     --exclude='/data/' \
     --exclude='/runs/' \
@@ -170,13 +170,17 @@ log_info "Synchronization completed."
 log_info "Building new CNN image..."
 
 if ssh "${SSH_OPTS[@]}" "$TARGET" bash -s -- \
-    "$REMOTE_DIR" "$SERVICE_NAME" "$CONTAINER_NAME" <<'REMOTE'
+    "$REMOTE_DIR" "$SERVICE_NAME" "$CONTAINER_NAME" \
+    "$PORT" "$MAX_HEALTH_RETRIES" "$RETRY_INTERVAL" <<'REMOTE'
 
 set -euo pipefail
 
 REMOTE_DIR="$1"
 SERVICE_NAME="$2"
 CONTAINER_NAME="$3"
+PORT="$4"
+MAX_RETRIES="$5"
+INTERVAL="$6"
 
 cd "$REMOTE_DIR"
 
@@ -185,13 +189,27 @@ mkdir -p weights data
 # Validate Compose configuration.
 docker compose config --quiet
 
-# Preserve the previous runnable image.
-if OLD_IMAGE=$(docker inspect \
-    --format '{{.Image}}' "$CONTAINER_NAME" 2>/dev/null)
+# Preserve the last known working image.
+
+IMAGE_REF=$(docker inspect \
+    --format '{{.Config.Image}}' "$CONTAINER_NAME" 2>/dev/null || true)
+
+if curl -fsS --max-time 3 \
+    "http://127.0.0.1:${PORT}/docs" >/dev/null
 then
-    docker image tag "$OLD_IMAGE" findway-cnn:previous
-    echo "[OK] Previous CNN image preserved"
+    if OLD_IMAGE=$(docker inspect \
+        --format '{{.Image}}' "$CONTAINER_NAME" 2>/dev/null)
+    then
+        docker image tag "$OLD_IMAGE" findway-cnn:previous
+        echo "[OK] Healthy previous image preserved"
+    fi
+else
+    echo "[WARN] Existing service is not healthy."
+    echo "[INFO] Existing rollback image will be retained."
 fi
+
+PREVIOUS_IMAGE=$(docker image inspect \
+    findway-cnn:previous --format '{{.Id}}' 2>/dev/null || true)
 
 # Build without stopping the existing service.
 docker compose build "$SERVICE_NAME"
@@ -261,73 +279,85 @@ print("=" * 60)
 print(f"Validated models: {validated}")
 print("[OK] VIRS model artifacts verified")
 
+import sys
+print(f"[INFO] Python: {sys.version}")
+
+from app.items.runtime import RuntimeState
+from app.items.router import router
+
+print("[OK] VIRS runtime and router imports verified")
+
+
 PYTHON
 
-# Restart only CNN after successful build and validation.
-docker compose up -d --no-build --no-deps "$SERVICE_NAME"
+# Healthcheck helper.
 
-REMOTE
+wait_for_api() {
+    local endpoint="$1"
+
+    for ((i=1; i<=MAX_RETRIES; i++)); do
+        if curl -fsS --connect-timeout 2 --max-time 5 \
+            "http://127.0.0.1:${PORT}${endpoint}" >/dev/null
+        then
+            echo "[OK] API available: $endpoint"
+            return 0
+        fi
+
+        echo "[WAIT] Initialization ${i}/${MAX_RETRIES}"
+        sleep "$INTERVAL"
+    done
+
+    return 1
+}
+
+rollback() {
+    echo "[WARN] Attempting rollback..."
+
+    if [[ -z "$PREVIOUS_IMAGE" || -z "$IMAGE_REF" ]]; then
+        echo "[FAIL] No previous runnable image available"
+        return 1
+    fi
+
+    docker image tag "$PREVIOUS_IMAGE" "$IMAGE_REF" || return 1
+
+    docker compose up -d \
+        --no-build \
+        --no-deps \
+        --force-recreate \
+        "$SERVICE_NAME" || return 1
+
+    if wait_for_api "/docs"; then
+        echo "[OK] Previous CNN image restored"
+        return 0
+    fi
+
+    echo "[FAIL] Automatic rollback healthcheck failed"
+    return 1
+}
+
+# Compose recreates the service only when necessary.
+
+if ! docker compose up -d --no-build --no-deps "$SERVICE_NAME" ||
+   ! wait_for_api "/api/v1/items/health"
 then
-    log_info "New CNN container deployed."
-else
-    log_error "Build, validation or container startup failed."
+    echo "[FAIL] New CNN deployment failed"
 
-    ssh "${SSH_OPTS[@]}" "$TARGET" \
-        "docker logs --tail 100 '${CONTAINER_NAME}'" || true
+    docker logs --tail 100 "$CONTAINER_NAME" || true
+
+    if ! rollback; then
+        echo "[ERROR] Manual recovery required"
+    fi
 
     exit 1
 fi
 
-# ------------------------------------------------------------------------------
-# 8. API Healthcheck
-# ------------------------------------------------------------------------------
-
-log_info "Waiting for CNN API availability..."
-
-if ssh "${SSH_OPTS[@]}" "$TARGET" bash -s -- \
-    "$PORT" "$MAX_HEALTH_RETRIES" "$RETRY_INTERVAL" <<'REMOTE'
-
-set -euo pipefail
-
-PORT="$1"
-MAX_RETRIES="$2"
-INTERVAL="$3"
-
-for ((i=1; i<=MAX_RETRIES; i++)); do
-
-    if curl \
-        --fail \
-        --silent \
-        --connect-timeout 2 \
-        --max-time 5 \
-        --output /dev/null \
-        "http://127.0.0.1:${PORT}/api/v1/items/health"
-    then
-        echo "[OK] CNN API is available"
-        exit 0
-    fi
-
-    echo "[WAIT] Initialization attempt ${i}/${MAX_RETRIES}"
-
-    sleep "$INTERVAL"
-
-done
-
-echo "[FAIL] CNN API healthcheck failed"
-
-exit 1
+echo "[OK] CNN deployment and healthcheck completed"
 
 REMOTE
 then
-    log_info "CNN healthcheck passed."
+    log_info "New CNN deployment verified."
 else
-    log_error "CNN failed to become available."
-
-    ssh "${SSH_OPTS[@]}" "$TARGET" \
-        "docker logs --tail 100 '${CONTAINER_NAME}'" || true
-
-    log_warn "Previous image preserved as findway-cnn:previous."
-
+    log_error "Deployment failed. Review validation and rollback output."
     exit 1
 fi
 

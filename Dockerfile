@@ -24,14 +24,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY models/items/embedding/dinov2_source/ \
      /root/.cache/torch/hub/facebookresearch_dinov2_main/
 
-# 2. Копирование кода проекта
-COPY . .
+# Stable model checkpoints — independent cached layer
+COPY weights/checkpoints/ /root/.cache/torch/hub/checkpoints/
 
-# 3. Принудительная заброска локальных кастомных весов в системный кэш
-RUN mkdir -p /root/.cache/torch/hub/checkpoints && \
-    if [ -d "weights/checkpoints" ]; then \
-        cp -r weights/checkpoints/* /root/.cache/torch/hub/checkpoints/ ; \
-    fi
+# Frequently changing application code — final build layer
+COPY . .
 
 EXPOSE 8000
 

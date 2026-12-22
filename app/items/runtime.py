@@ -17,7 +17,7 @@ import threading
 import time
 
 from dataclasses import dataclass
-from enum import StrEnum
+from enum import Enum
 from typing import Callable
 
 from app.items.pipeline import VIRSPipeline
@@ -30,7 +30,10 @@ logger = logging.getLogger(__name__)
 # RUNTIME STATE CONTRACT
 # ============================================================
 
-class RuntimeState(StrEnum):
+class RuntimeState(str, Enum):
+
+    __str__ = str.__str__
+    __format__ = str.__format__
     NOT_INITIALIZED = "not_initialized"
     INITIALIZING = "initializing"
     READY = "ready"

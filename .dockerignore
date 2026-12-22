@@ -33,3 +33,6 @@ weights/research_baselines/
 # Temporary files
 tmp/
 tmp_*
+deploy.sh
+
+weights/hub/facebookresearch_dinov2_main/
