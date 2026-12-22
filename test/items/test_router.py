@@ -3,6 +3,7 @@
 Tests the transport layer independently of model inference.
 """
 
+import json
 from unittest.mock import Mock
 
 import pytest
@@ -10,6 +11,7 @@ import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+import app.items.config as config_module
 import app.items.router as router_module
 
 from app.items.config import (
@@ -149,6 +151,44 @@ def test_metadata(client):
     assert payload["supported_categories"] == ["bicycle"]
     assert payload["offline_mode"] is True
     assert payload["identity_matching_enabled"] is False
+    assert payload["feature_spaces"]["bicycle"] == {
+        "namespace": DEFAULT_CONFIG.bicycle.feature_namespace,
+        "match_min_similarity": DEFAULT_CONFIG.bicycle.match_min_similarity,
+    }
+    assert payload["feature_namespace"] == DEFAULT_CONFIG.bicycle.feature_namespace
+
+
+
+def test_weight_update_invalidates_old_feature_space_and_calibration(tmp_path, monkeypatch):
+    manifest = json.loads(config_module.MANIFEST_PATH.read_text())
+    path = tmp_path / "manifest.json"
+    monkeypatch.setattr(config_module, "MANIFEST_PATH", path)
+
+    path.write_text(json.dumps(manifest))
+    base = config_module._base_config
+    initial = config_module._resolve_feature_space(base).bicycle
+
+    model_id = base.embedding.projection_model_id or base.embedding.model_id
+    previous_sha = manifest["models"][model_id]["sha256"]
+    manifest["models"][model_id]["sha256"] = (
+        "0" * 64 if previous_sha != "0" * 64 else "1" * 64
+    )
+    path.write_text(json.dumps(manifest))
+    updated = config_module._resolve_feature_space(base).bicycle
+
+    assert updated.feature_namespace != initial.feature_namespace
+    assert updated.match_min_similarity is None
+
+    manifest["calibration"] = {
+        "bicycle": {
+            "namespace": updated.feature_namespace,
+            "match_min_similarity": 0.59,
+        }
+    }
+    path.write_text(json.dumps(manifest))
+    calibrated = config_module._resolve_feature_space(base).bicycle
+    assert calibrated.feature_namespace == updated.feature_namespace
+    assert calibrated.match_min_similarity == 0.59
 
 
 def test_openapi_contract(client):

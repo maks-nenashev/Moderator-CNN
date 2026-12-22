@@ -51,8 +51,14 @@
       "native_dimensions": 128,
       "backbone_model_id": "items_dinov2_vits14",
       "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
-      "sha256": "edef9843b6bad4a75722e36af2679322bb5cf0e7c415e9066c004071cae53e14",
+      "sha256": "e6c381ceb00a6de53ea749888e2d5f4bcd6d8b6affa4b56c3754692be30a2074",
       "status": "ready"
+    }
+  },
+  "calibration": {
+    "bicycle": {
+      "namespace": "virs.bicycle.global.v3.66eaf3503d88d0f0bbe06bb06876a5b51c6ac17a5d55028e1ed2b6bffa025f04",
+      "match_min_similarity": 0.571861
     }
   }
 }

@@ -246,6 +246,13 @@ async def metadata() -> dict:
         ),
         "max_concurrent_inference": 1,
         "identity_matching_enabled": False,
+        "feature_spaces": {
+            "bicycle": {
+                "namespace": DEFAULT_CONFIG.bicycle.feature_namespace,
+                "match_min_similarity":
+                    DEFAULT_CONFIG.bicycle.match_min_similarity,
+            },
+        },
     }
 
 

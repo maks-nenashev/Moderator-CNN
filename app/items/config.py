@@ -14,7 +14,9 @@ Design principles:
 """
 
 import os
-from dataclasses import dataclass, field
+import hashlib
+import json
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 from typing import Final
 
@@ -172,6 +174,7 @@ class BicycleConfig:
 
     # Requires experimental calibration.
     identity_threshold: float | None = None
+    match_min_similarity: float | None = None
 
 
 # ============================================================
@@ -227,7 +230,7 @@ if (
     raise ValueError("Bicycle ReID v1 requires COCO detector")
 
 if ACTIVE_BICYCLE_DETECTOR == "bicycle_v1":
-    DEFAULT_CONFIG: Final[VIRSConfig] = VIRSConfig(
+    _base_config = VIRSConfig(
         detection=DetectionConfig(
             model_id="items_yolov8n_bicycle",
         ),
@@ -236,7 +239,7 @@ if ACTIVE_BICYCLE_DETECTOR == "bicycle_v1":
         ),
     )
 elif ACTIVE_BICYCLE_DETECTOR == "coco":
-    DEFAULT_CONFIG: Final[VIRSConfig] = (
+    _base_config = (
         VIRSConfig(
             embedding=EmbeddingConfig(
                 projection_model_id="findway_bicycle_reid_v1",
@@ -250,3 +253,60 @@ elif ACTIVE_BICYCLE_DETECTOR == "coco":
     )
 else:
     raise ValueError("Unsupported VIRS bicycle detector")
+
+
+def _resolve_feature_space(config: VIRSConfig) -> VIRSConfig:
+    """Resolve the feature space from active model artifacts."""
+
+    manifest = json.loads(MANIFEST_PATH.read_text())
+    models = manifest["models"]
+
+    model_ids = (
+        config.detection.model_id,
+        config.embedding.model_id,
+        config.embedding.projection_model_id,
+    )
+
+    artifacts = {
+        key: {
+            field: models[key].get(field)
+            for field in ("sha256", "version", "source_revision")
+        }
+        for key in model_ids if key is not None
+    }
+
+    identity = {
+        "artifacts": artifacts,
+        "detection": asdict(config.detection),
+        "embedding": asdict(config.embedding),
+        "roi": config.bicycle.roi_padding,
+        "class_id": config.bicycle.detection_class_id,
+    }
+
+    digest = hashlib.sha256(
+        json.dumps(identity, sort_keys=True).encode()
+    ).hexdigest()
+
+    namespace = f"{config.bicycle.feature_namespace}.{digest}"
+
+    calibration = manifest.get("calibration", {}).get("bicycle", {})
+    threshold = calibration.get("match_min_similarity")
+
+    if (
+        calibration.get("namespace") != namespace
+        or type(threshold) not in (int, float)
+        or not 0 < threshold <= 1
+    ):
+        threshold = None
+
+    return replace(
+        config,
+        bicycle=replace(
+            config.bicycle,
+            feature_namespace=namespace,
+            match_min_similarity=threshold,
+        ),
+    )
+
+
+DEFAULT_CONFIG: Final[VIRSConfig] = _resolve_feature_space(_base_config)
