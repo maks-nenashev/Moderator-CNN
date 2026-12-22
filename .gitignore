@@ -44,3 +44,7 @@ tmp_*
 
 # (Опционально) Тяжелые веса моделей, если они распространяются отдельно
 # *.pt
+# Local environment overrides
+.env.*
+!.env.example
+.venv/
