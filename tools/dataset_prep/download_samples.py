@@ -4,7 +4,7 @@ from pathlib import Path
 
 # Конфигурация
 SAMPLES_PER_CLASS = 50
-DATA_DIR = Path("data/train")
+DATA_DIR = Path("datasets/content_safety/train")
 
 # Ресурсы (Исправленные ссылки)
 SOURCES = {

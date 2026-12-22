@@ -2,11 +2,16 @@ import time
 import torch
 from pathlib import Path
 from collections import defaultdict
+import sys
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BASE_DIR))
+
 from app.services.horse_cascade_service import HorseCascadeService
 
 def main():
     service = HorseCascadeService(
-        detector_path="/home/maks/Moderator-CNN/models/horse/yolov8_horse_head.pt",
+        detector_path=str(Path(__file__).resolve().parents[2] / 'models/horse/yolov8_horse_head.pt'),
         top_k=3,
         match_threshold=14
     )
@@ -14,7 +19,7 @@ def main():
     device_name = service.pipeline.biometrics_service.device
     print(f"⚙️ [Device Check] PyTorch CUDA available: {torch.cuda.is_available()} | Active Device: {device_name}")
 
-    val_dir = Path("/home/maks/Moderator-CNN/data/Horse")
+    val_dir = Path(str(Path(__file__).resolve().parents[2] / 'datasets/horse/reid'))
     valid_exts = {".jpg", ".jpeg", ".png", ".webp"}
     image_paths = sorted([p for p in val_dir.rglob("*") if p.suffix.lower() in valid_exts])
 

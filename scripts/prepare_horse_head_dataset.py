@@ -5,8 +5,8 @@ import random
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-RAW_DIR = BASE_DIR / "datasets" / "raw_horse_heads"
-OUT_DIR = BASE_DIR / "datasets" / "horse_head_local"
+RAW_DIR = BASE_DIR / "datasets" / "horse" / "detection" / "raw"
+OUT_DIR = BASE_DIR / "datasets" / "horse" / "detection" / "prepared"
 
 VAL_RATIO = 0.2
 SEED = 42

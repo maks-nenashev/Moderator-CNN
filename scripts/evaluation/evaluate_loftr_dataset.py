@@ -1,16 +1,21 @@
 import time
 from pathlib import Path
+import sys
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(BASE_DIR))
+
 from app.services.horse_cascade_service import HorseCascadeService
 
 def main():
     service = HorseCascadeService(
-        detector_path="/home/maks/Moderator-CNN/models/horse/yolov8_horse_head.pt",
-        sam_path="/home/maks/Moderator-CNN/models/horse/mobile_sam.pt",
+        detector_path=str(Path(__file__).resolve().parents[2] / 'models/horse/yolov8_horse_head.pt'),
+        sam_path=str(Path(__file__).resolve().parents[2] / 'models/horse/mobile_sam.pt'),
         top_k=5,
         match_threshold=15
     )
 
-    val_dir = Path("/home/maks/Moderator-CNN/data/Horse")
+    val_dir = Path(str(Path(__file__).resolve().parents[2] / 'datasets/horse/reid'))
     valid_exts = {".jpg", ".jpeg", ".png", ".webp"}
     image_paths = sorted([p for p in val_dir.rglob("*") if p.suffix.lower() in valid_exts])
 

@@ -9,7 +9,7 @@ Image.MAX_IMAGE_PIXELS = None
 
 # Подъем из tools/dataset_prep/ в корень проекта (3 уровня вверх)
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-DATA_DIR = BASE_DIR / "data" / "train"
+DATA_DIR = BASE_DIR / "datasets" / "content_safety" / "train"
 
 TARGET_SIZE = (224, 224)
 VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
