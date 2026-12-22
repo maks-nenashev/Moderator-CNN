@@ -214,7 +214,7 @@ ACTIVE_BICYCLE_DETECTOR = os.getenv(
 
 ACTIVE_BICYCLE_REID = os.getenv(
     "VIRS_BICYCLE_REID",
-    "baseline",
+    "projection_v1",
 )
 
 if ACTIVE_BICYCLE_REID not in ("baseline", "projection_v1"):
