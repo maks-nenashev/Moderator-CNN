@@ -1,0 +1,36 @@
+{
+  "search_timing_ms": {
+    "analysis": 124.17827400349779,
+    "retrieval": 8.525212004315108,
+    "verification": 750.7848109962652,
+    "total": 884.3114580013207
+  },
+  "experiment_id": "EXP-013B",
+  "experiment": "Governed retrieval eligibility",
+  "timestamp_utc": "2026-12-20T20:23:26Z",
+  "category": "bicycle",
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "policy_version": "virs_image_gate_v1",
+  "fixture_count": 3,
+  "initially_eligible_count": 1,
+  "final_eligible_count": 0,
+  "checks": {
+    "active_approval": true,
+    "revoked_approval_exclusion": true,
+    "legacy_exclusion": true,
+    "caller_scope_intersection": true,
+    "checksum_isolation": true,
+    "publication_isolation": true,
+    "real_search": true,
+    "physical_signature_retention": true,
+    "cleanup": true
+  },
+  "limitations": [
+    "Small transactional experimental gallery",
+    "Single reference image",
+    "Caller scope is an experimental authorization fixture",
+    "Concurrent revocation not evaluated",
+    "Public API integration pending"
+  ],
+  "status": "passed"
+}

@@ -3,14 +3,14 @@ import shutil
 from pathlib import Path
 from ultralytics import YOLO
 
-BASE_DIR = Path('/home/maks/Moderator-CNN')
-DATA_YAML = BASE_DIR / 'data/cat_features/cat_data.yaml'
+BASE_DIR = Path(__file__).resolve().parents[2]
+DATA_YAML = BASE_DIR / 'datasets/cat/detection/cat_data.yaml'
 OUTPUT_DIR = BASE_DIR / 'models/cat'
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 1. Инициализация весов YOLOv8s
-model = YOLO('yolov8s.pt')
+model = YOLO(str(Path(__file__).resolve().parents[2] / "weights/pretrained/yolo/yolov8s.pt"))
 
 # 2. Дообучение на датасете голов кошек (30 эпох)
 print("🚀 Запуск обучения детектора голов кошек (cat_head)...")

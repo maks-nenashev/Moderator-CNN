@@ -8,10 +8,10 @@ from torchvision import datasets, transforms, models
 from PIL import Image
 
 # 1. Абсолютный расчет корня проекта (/home/maks/Moderator-CNN)
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 # 2. Изолированные пути домена Content Safety
-DATA_DIR = BASE_DIR / "data" / "train"
+DATA_DIR = BASE_DIR / "datasets" / "content_safety" / "train"
 SAVE_DIR = BASE_DIR / "models" / "content_safety"
 SAVE_PATH = SAVE_DIR / "moderator_v1.pth"
 

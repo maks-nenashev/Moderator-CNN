@@ -2,12 +2,12 @@ import sys
 from pathlib import Path
 import numpy as np
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(BASE_DIR))
 
 from app.services.cat_biometrics_service import cat_biometrics_service
 
-DATA_DIR = BASE_DIR / "data/Cat"
+DATA_DIR = BASE_DIR / "datasets/cat/reid"
 VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 
 def find_outliers():

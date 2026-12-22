@@ -1,0 +1,47 @@
+{
+  "experiment_id": "EXP-016",
+  "experiment": "Governed reconciliation and backfill",
+  "timestamp_utc": "2026-12-20T22:08:50Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "database": "PostgreSQL",
+    "adapter": "ActiveJob TestAdapter",
+    "queue": "virs_indexing",
+    "endpoint": "http://127.0.0.1:8001"
+  },
+  "category": "bicycle",
+  "fixture_count": 5,
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "observations": {
+    "dry_run_ms": 16.26135699916631,
+    "dispatch_ms": 15.654255999834277,
+    "candidate_count": 2,
+    "enqueued_count": 2,
+    "excluded_fixture_count": 3
+  },
+  "checks": {
+    "real_signature": true,
+    "restrictive_fixtures": true,
+    "governed_discovery": true,
+    "indexed_exclusion": true,
+    "denied_exclusion": true,
+    "revoked_exclusion": true,
+    "dry_run_protection": true,
+    "cursor_pagination": true,
+    "feature_flag": true,
+    "bounded_dispatch": true,
+    "dedicated_queue": true,
+    "publication_protection": true,
+    "cleanup": true
+  },
+  "limitations": [
+    "Single reference image",
+    "Controlled denied and revoked approval fixtures",
+    "Transactional development database fixtures",
+    "Queue tasks captured but not executed",
+    "Concurrent reconciliation not evaluated",
+    "Production-scale backfill not evaluated"
+  ],
+  "status": "passed"
+}

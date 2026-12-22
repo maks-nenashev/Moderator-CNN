@@ -1,9 +1,10 @@
+from pathlib import Path
 from ultralytics import YOLO
 
-model = YOLO('yolov8s.pt')
+model = YOLO(str(Path(__file__).resolve().parents[2] / "weights/pretrained/yolo/yolov8s.pt"))
 
 results = model.train(
-    data='/home/maks/Moderator-CNN/data/dog_features/data.yaml',
+    data=str(Path(__file__).resolve().parents[2] / 'datasets/dog/detection/data.yaml'),
     epochs=50,
     imgsz=512,       # Снизили с 640 до 512 (нагрузка падаёт существенно)
     batch=8,         # Снизили размер пакета

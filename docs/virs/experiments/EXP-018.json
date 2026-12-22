@@ -1,0 +1,93 @@
+{
+  "experiment_id": "EXP-018",
+  "experiment": "Full TCP governed visual search integration",
+  "timestamp_utc": "2026-12-20T22:44:20Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "rails_environment": "test",
+    "database": "app_findway_test",
+    "rails_endpoint": "http://127.0.0.1:3001",
+    "cnn_endpoint": "http://127.0.0.1:8001",
+    "client_transport": "real_local_tcp",
+    "cnn_transport": "real_local_tcp",
+    "storage": "local_disk"
+  },
+  "category": "bicycle",
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "embedding_dimensions": 384,
+  "fixture_count": 4,
+  "indexing_ms": {
+    "a": 444.992167998862,
+    "b": 299.14963400369743,
+    "c": 283.5675509995781,
+    "d": 272.2863199960557
+  },
+  "observations": {
+    "unauthorized": {
+      "http_status": 401,
+      "candidate_count": null,
+      "latency_ms": 11.799439998867456
+    },
+    "invalid_token": {
+      "http_status": 401,
+      "candidate_count": null,
+      "latency_ms": 125.81926900020335
+    },
+    "invalid_geography": {
+      "http_status": 422,
+      "candidate_count": null,
+      "latency_ms": 48.0074630031595
+    },
+    "regional": {
+      "http_status": 200,
+      "candidate_count": 2,
+      "latency_ms": 2498.8838780045626
+    },
+    "country": {
+      "http_status": 200,
+      "candidate_count": 3,
+      "latency_ms": 2544.52816000412
+    },
+    "second_country": {
+      "http_status": 200,
+      "candidate_count": 1,
+      "latency_ms": 954.024959995877
+    },
+    "post_revocation": {
+      "http_status": 200,
+      "candidate_count": 1,
+      "latency_ms": 886.4279869958409
+    },
+    "post_unpublication": {
+      "http_status": 200,
+      "candidate_count": 0,
+      "latency_ms": 239.4452820008155
+    }
+  },
+  "checks": {
+    "committed_fixtures": true,
+    "real_authentication": true,
+    "invalid_token_rejection": true,
+    "real_indexing": true,
+    "real_tcp_search": true,
+    "geographic_isolation": true,
+    "cross_process_revocation": true,
+    "cross_process_publication": true,
+    "public_response_contract": true,
+    "ranking": true,
+    "cleanup": true
+  },
+  "limitations": [
+    "Rails test environment with CSRF protection disabled",
+    "Single physical reference image",
+    "Four synthetic records",
+    "Sequential local TCP requests",
+    "Runner-local avatar callback disabled",
+    "Searchkick callbacks disabled in runner",
+    "Runner background jobs use TestAdapter",
+    "No production network or load evaluation",
+    "No independent identity accuracy evaluation"
+  ],
+  "status": "passed"
+}

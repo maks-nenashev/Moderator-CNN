@@ -1,0 +1,82 @@
+{
+  "manifest_version": "1.0",
+  "system": "FindWay VIRS",
+  "system_version": "1.0.0",
+  "offline_mode": true,
+  "models": {
+    "items_yolov8n": {
+      "version": "1.0.0",
+      "framework": "ultralytics",
+      "architecture": "yolov8n",
+      "task": "object_detection",
+      "training_dataset": "COCO",
+      "path": "detection/yolov8n.pt",
+      "sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+      "status": "ready",
+      "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8n.pt"
+    },
+    "items_dinov2_vits14": {
+      "version": "1.0.0",
+      "framework": "pytorch",
+      "architecture": "dinov2_vits14",
+      "task": "global_visual_embedding",
+      "checkpoint_type": "original_pretrained",
+      "path": "embedding/dinov2_vits14_pretrain.pth",
+      "source_path": "embedding/dinov2_source",
+      "source_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "dimensions": 384,
+      "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "status": "ready",
+      "source_url": "https://github.com/facebookresearch/dinov2.git",
+      "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth"
+    },
+    "items_yolov8n_bicycle": {
+      "version": "1.0.0",
+      "framework": "ultralytics",
+      "architecture": "yolov8n",
+      "task": "object_detection",
+      "training_dataset": "Roboflow Bicycle v1",
+      "path": "detection/yolov8n_bicycle_v1.pt",
+      "sha256": "8b177ecfa34e1fd1bc8236aba27f8bb192664aad0c9ebeef9dbe09414b5345c0",
+      "status": "ready"
+    },
+    "findway_bicycle_reid_v1": {
+      "version": "1.0.0",
+      "framework": "pytorch",
+      "architecture": "linear_projection",
+      "task": "global_visual_embedding",
+      "checkpoint_type": "trained_metric_projection",
+      "path": "embedding/bicycle_reid_projection_v1.pt",
+      "dimensions": 384,
+      "native_dimensions": 128,
+      "backbone_model_id": "items_dinov2_vits14",
+      "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "sha256": "e6c381ceb00a6de53ea749888e2d5f4bcd6d8b6affa4b56c3754692be30a2074",
+      "status": "ready"
+    },
+    "findway_motorcycle_reid_v1": {
+      "version": "1.0.0",
+      "framework": "pytorch",
+      "architecture": "linear_projection",
+      "task": "global_visual_embedding",
+      "checkpoint_type": "trained_metric_projection",
+      "path": "embedding/motorcycle_reid_projection_v1.pt",
+      "dimensions": 384,
+      "native_dimensions": 128,
+      "backbone_model_id": "items_dinov2_vits14",
+      "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "sha256": "3157ef423148d6973dee2abcde67094ce6eabee097cb1565e42e1b5c02b95550",
+      "status": "ready"
+    }
+  },
+  "calibration": {
+    "bicycle": {
+      "namespace": "virs.bicycle.global.v3.66eaf3503d88d0f0bbe06bb06876a5b51c6ac17a5d55028e1ed2b6bffa025f04",
+      "match_min_similarity": 0.571861
+    },
+    "motorcycle": {
+      "namespace": "virs.motorcycle.global.v1.2713f8a8de2d207babe3c10cac942359abdc61c1d6c9169950e39ad1cbdc3137",
+      "match_min_similarity": 0.690417
+    }
+  }
+}

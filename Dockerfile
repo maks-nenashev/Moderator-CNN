@@ -19,17 +19,16 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # 1. Заморозка исходного кода репозитория DINOv2 на этапе сборки
-RUN mkdir -p /root/.cache/torch/hub && \
-    git clone https://github.com/facebookresearch/dinov2 /root/.cache/torch/hub/facebookresearch_dinov2_main
+# DINOv2 source pinned to revision:
+# 7764ea0f912e53c92e82eb78a2a1631e92725fc8
+COPY models/items/embedding/dinov2_source/ \
+     /root/.cache/torch/hub/facebookresearch_dinov2_main/
 
-# 2. Копирование кода проекта
+# Stable model checkpoints — independent cached layer
+COPY weights/checkpoints/ /root/.cache/torch/hub/checkpoints/
+
+# Frequently changing application code — final build layer
 COPY . .
-
-# 3. Принудительная заброска локальных кастомных весов в системный кэш
-RUN mkdir -p /root/.cache/torch/hub/checkpoints && \
-    if [ -d "weights/checkpoints" ]; then \
-        cp -r weights/checkpoints/* /root/.cache/torch/hub/checkpoints/ ; \
-    fi
 
 EXPOSE 8000
 

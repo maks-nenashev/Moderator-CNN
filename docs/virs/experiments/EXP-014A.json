@@ -1,0 +1,76 @@
+{
+  "experiment_id": "EXP-014A",
+  "experiment": "Distributed indexing admission",
+  "timestamp_utc": "2026-12-20T20:32:52Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "database": "PostgreSQL",
+    "connection_pool_size": 25,
+    "queue": "virs_indexing"
+  },
+  "admission": {
+    "mechanism": "postgresql_session_advisory_lock",
+    "capacity": 1,
+    "blocking_wait": false,
+    "database_transaction_required": false
+  },
+  "observations": [
+    {
+      "backend_pid": 82111,
+      "outcome": "capacity_rejected",
+      "latency_ms": 2.59442999958992,
+      "scenario": "contention",
+      "cycle": 1
+    },
+    {
+      "backend_pid": 82111,
+      "outcome": "acquired",
+      "latency_ms": 3.52669400308514,
+      "scenario": "recovery",
+      "cycle": 1
+    },
+    {
+      "backend_pid": 82111,
+      "outcome": "capacity_rejected",
+      "latency_ms": 0.8784120000200346,
+      "scenario": "contention",
+      "cycle": 2
+    },
+    {
+      "backend_pid": 82111,
+      "outcome": "acquired",
+      "latency_ms": 2.4363630000152625,
+      "scenario": "recovery",
+      "cycle": 2
+    },
+    {
+      "backend_pid": 82111,
+      "outcome": "acquired",
+      "latency_ms": 2.367492998018861,
+      "scenario": "exception_recovery"
+    }
+  ],
+  "checks": {
+    "independent_sessions": true,
+    "concurrent_admission": true,
+    "repeated_acquisition": true,
+    "query_cache_safety": true,
+    "normal_release": true,
+    "exception_release": true,
+    "transaction_protection": true,
+    "lock_cleanup": true
+  },
+  "automatic_indexing": false,
+  "inference_tested": false,
+  "persistent_writes": false,
+  "limitations": [
+    "Independent sessions within a single Rails process",
+    "No multi-host execution",
+    "Small controlled workload",
+    "No connection failure injection",
+    "Production queue adapter not evaluated",
+    "Full asynchronous ML indexing evaluated separately"
+  ],
+  "status": "passed"
+}

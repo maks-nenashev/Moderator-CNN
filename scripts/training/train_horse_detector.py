@@ -3,8 +3,8 @@ import shutil
 from pathlib import Path
 from ultralytics import YOLO
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_YAML = BASE_DIR / "datasets" / "horse_head_local" / "data.yaml"
+BASE_DIR = Path(__file__).resolve().parents[2]
+DATA_YAML = BASE_DIR / "datasets" / "horse" / "detection" / "prepared" / "data.yaml"
 OUTPUT_DIR = BASE_DIR / "models" / "horse"
 
 def train():
@@ -15,7 +15,7 @@ def train():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     print("🚀 Запуск локального обучения детектора horse_head (YOLOv8s, 40 эпох)...")
 
-    model = YOLO("yolov8s.pt")
+    model = YOLO(str(Path(__file__).resolve().parents[2] / "weights/pretrained/yolo/yolov8s.pt"))
     model.train(
         data=str(DATA_YAML),
         epochs=40,

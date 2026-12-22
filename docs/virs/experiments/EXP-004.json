@@ -1,0 +1,89 @@
+{
+  "experiment_id": "EXP-004",
+  "experiment": "ASGI transport and runtime integration",
+  "timestamp_utc": "2026-12-20T19:00:07.380974+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "torch": "2.13.0+cpu",
+    "device": "cpu",
+    "torch_intraop_threads": 4,
+    "torch_interop_threads": 1,
+    "transport": "in_process_asgi_testclient"
+  },
+  "input": {
+    "path": "datasets/items/bicycle/sample.jpg",
+    "sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+    "bytes": 69712
+  },
+  "runtime": {
+    "system": "FindWay VIRS",
+    "system_version": "1.0.0",
+    "state": "ready",
+    "ready": true,
+    "initialization_ms": 956.9133340046392,
+    "error_code": null
+  },
+  "http_analyze_ms": {
+    "observations": [
+      2240.8831669963547,
+      135.568390993285,
+      147.05746500112582,
+      132.93463699665153,
+      153.25240100355586,
+      150.41778099839576
+    ],
+    "cold_request": 2240.8831669963547,
+    "warm_mean": 143.8461349986028,
+    "warm_median": 147.05746500112582,
+    "warm_min": 132.93463699665153,
+    "warm_max": 153.25240100355586,
+    "warm_sample_stdev": 9.076877851879965
+  },
+  "embedding": {
+    "dimensions": 384,
+    "maximum_repeat_difference": 0.0
+  },
+  "pair_verification": {
+    "identical_pair_ms": 826.7712789966026,
+    "identical_pair_cosine": 0.9999999999999999,
+    "identical_pair_inliers": 1773,
+    "negative_pair_ms": 185.035105998395,
+    "negative_pair_status": "insufficient_evidence"
+  },
+  "recovery_ms": 123.49308899865719,
+  "memory_mib": {
+    "initial_rss": 243.859375,
+    "post_analysis_rss": 523.76171875,
+    "final_rss": 631.24609375,
+    "process_lifetime_peak_rss": 663.83984375
+  },
+  "checks": [
+    "initial_liveness",
+    "metadata_contract",
+    "initial_readiness",
+    "oversized_request_rejected",
+    "real_http_inference",
+    "embedding_repeatability",
+    "image_sha256_integrity",
+    "runtime_ready",
+    "identical_pair_verification",
+    "negative_control",
+    "invalid_image_rejected",
+    "unsupported_category_rejected",
+    "recovery_after_rejection",
+    "runtime_reuse"
+  ],
+  "checks_passed": 14,
+  "limitations": [
+    "In-process ASGI transport",
+    "No real TCP network transport",
+    "Single reference image",
+    "Sequential inference",
+    "Synthetic negative control",
+    "No concurrent cross-domain workload",
+    "Full CNN application not loaded",
+    "No real-world identity accuracy evaluation"
+  ],
+  "status": "passed"
+}
