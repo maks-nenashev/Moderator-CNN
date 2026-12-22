@@ -1,11 +1,5 @@
-#!/usr/bin/env bash
-
-# ==============================================================================
-# FindWay CNN Moderator — Production Deployment Pipeline
-# Infrastructure: Hetzner
-# Transport: SSH Multiplexing + Rsync
-# ==============================================================================
-
+# Права на выполнение: chmod +x deploy.sh        ./deploy.sh  
+#!/bin/bash)
 set -euo pipefail
 
 # ------------------------------------------------------------------------------
