@@ -110,7 +110,7 @@ def load_dinov2_model(artifact: ModelArtifact) -> Any:
 # GLOBAL EMBEDDING ENGINE
 # ============================================================
 
-def load_bicycle_projection(
+def load_metric_projection(
     artifact: ModelArtifact,
 ) -> torch.Tensor:
 
@@ -121,7 +121,7 @@ def load_bicycle_projection(
     )
 
     expected = {
-        "model_id": "findway_bicycle_reid_v1",
+        "model_id": artifact.model_id,
         "architecture": "linear_projection",
         "input_dimensions": 384,
         "output_dimensions": 128,
@@ -146,6 +146,10 @@ def load_bicycle_projection(
     return weight.detach().float().cpu()
 
 
+# Compatibility for existing imports; both categories use one loader.
+load_bicycle_projection = load_metric_projection
+
+
 class DINOv2Embedder:
     """Shared CPU-first global visual feature extractor."""
 
@@ -164,7 +168,7 @@ class DINOv2Embedder:
         if projection_id is not None:
             registry.register_loader(
                 projection_id,
-                load_bicycle_projection,
+                load_metric_projection,
             )
 
         if config.runtime.device != "cpu":

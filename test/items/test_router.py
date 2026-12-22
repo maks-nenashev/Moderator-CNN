@@ -148,7 +148,7 @@ def test_metadata(client):
 
     assert payload["system_version"] == SYSTEM_VERSION
     assert payload["embedding_dimensions"] == 384
-    assert payload["supported_categories"] == ["bicycle"]
+    assert payload["supported_categories"] == list(config_module.CATEGORY_CONFIGS)
     assert payload["offline_mode"] is True
     assert payload["identity_matching_enabled"] is False
     assert payload["feature_spaces"]["bicycle"] == {
@@ -383,7 +383,7 @@ def test_verify_pair_oversized_candidate(client, pipeline):
 def test_verify_pair_unsupported_category(client, pipeline):
     response = pair_request(
         client,
-        category="motorcycle",
+        category="car",
     )
 
     assert response.status_code == 422
@@ -494,3 +494,61 @@ def test_pair_failure_does_not_block_analyze(client, pipeline):
     recovered = analyze_request(client)
 
     assert recovered.status_code == 200
+
+
+def test_motorcycle_metadata_and_routing(client, pipeline, monkeypatch):
+    from dataclasses import replace
+    from app.items.config import MotorcycleConfig
+
+    settings = MotorcycleConfig(feature_namespace="virs.motorcycle.global.v1.test")
+    config = replace(DEFAULT_CONFIG, motorcycle=settings)
+    monkeypatch.setattr(router_module, "CATEGORY_CONFIGS", {
+        "bicycle": DEFAULT_CONFIG, "motorcycle": config,
+    })
+    metadata = client.get(f"{BASE_URL}/meta").json()
+    assert metadata["feature_spaces"]["motorcycle"] == {
+        "namespace": settings.feature_namespace, "match_min_similarity": None,
+    }
+    assert metadata["feature_namespace"] == DEFAULT_CONFIG.bicycle.feature_namespace
+    pipeline.analyze.return_value = AnalyzeResponse(
+        category=ItemCategory.MOTORCYCLE, status=ProcessingStatus.NOT_DETECTED,
+    )
+    response = analyze_request(client, category="motorcycle")
+    assert response.status_code == 200
+    assert response.json()["category"] == "motorcycle"
+    pipeline.analyze.assert_called_once_with(IMAGE_BYTES, ItemCategory.MOTORCYCLE)
+    pipeline.verify_pair.return_value = VerifyPairResponse(
+        category=ItemCategory.MOTORCYCLE, status=ProcessingStatus.INSUFFICIENT_EVIDENCE,
+    )
+    response = pair_request(client, category="motorcycle")
+    assert response.status_code == 200
+    assert response.json()["category"] == "motorcycle"
+
+
+def test_motorcycle_fingerprint_does_not_change_bicycle(tmp_path, monkeypatch):
+    from app.items.config import VIRSConfig, MotorcycleConfig, EmbeddingConfig
+    manifest = json.loads(config_module.MANIFEST_PATH.read_text())
+    path = tmp_path / "manifest.json"
+    monkeypatch.setattr(config_module, "MANIFEST_PATH", path)
+    manifest["models"]["findway_motorcycle_reid_v1"] = {
+        "sha256": "a" * 64, "version": "1.0.0",
+    }
+    path.write_text(json.dumps(manifest))
+    bicycle = config_module._resolve_feature_space(config_module._base_config).bicycle
+    motorcycle_base = VIRSConfig(
+        embedding=EmbeddingConfig(projection_model_id="findway_motorcycle_reid_v1"),
+        motorcycle=MotorcycleConfig(),
+    )
+    initial = config_module._resolve_feature_space(motorcycle_base, "motorcycle").motorcycle
+    assert initial.match_min_similarity is None
+    assert initial.feature_namespace.startswith("virs.motorcycle.global.v1.")
+    manifest["models"]["findway_motorcycle_reid_v1"]["sha256"] = "b" * 64
+    path.write_text(json.dumps(manifest))
+    updated = config_module._resolve_feature_space(motorcycle_base, "motorcycle").motorcycle
+    assert updated.feature_namespace != initial.feature_namespace
+    assert config_module._resolve_feature_space(config_module._base_config).bicycle == bicycle
+    manifest.setdefault("calibration", {})["motorcycle"] = {
+        "namespace": updated.feature_namespace, "match_min_similarity": 0.69,
+    }
+    path.write_text(json.dumps(manifest))
+    assert config_module._resolve_feature_space(motorcycle_base, "motorcycle").motorcycle.match_min_similarity == 0.69

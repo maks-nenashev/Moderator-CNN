@@ -33,6 +33,7 @@ from app.items.schemas import VerifyPairResponse
 
 from app.items.categories.base import CategoryStrategy
 from app.items.categories.bicycle import BicycleStrategy
+from app.items.categories.vehicle import VehicleStrategy
 
 from app.items.extractors.detector import (
     YOLODetector,
@@ -394,6 +395,7 @@ def create_virs_pipeline(
     config: VIRSConfig = DEFAULT_CONFIG,
     *,
     preload_models: bool = False,
+    motorcycle_config: VIRSConfig | None = None,
 ) -> VIRSPipeline:
     """
     Build the independent VIRS object graph.
@@ -435,11 +437,39 @@ def create_virs_pipeline(
         config=config,
     )
 
+    strategies: list[CategoryStrategy] = [bicycle]
+    extra_models: list[str] = []
+
+    if motorcycle_config is not None:
+        settings = motorcycle_config.motorcycle
+        if settings is None:
+            raise ValueError("Missing motorcycle settings")
+        if motorcycle_config.embedding.model_id != config.embedding.model_id:
+            raise ValueError("Vehicle strategies must share the configured backbone")
+
+        motorcycle_detector = detector
+        motorcycle_detector_id = motorcycle_config.detection.model_id
+        if motorcycle_detector_id != config.detection.model_id:
+            registry.register_loader(motorcycle_detector_id, load_yolo_model)
+            motorcycle_detector = YOLODetector(registry, motorcycle_config)
+            extra_models.append(motorcycle_detector_id)
+        elif motorcycle_config.detection != config.detection:
+            motorcycle_detector = YOLODetector(registry, motorcycle_config)
+
+        motorcycle_embedder = DINOv2Embedder(registry, motorcycle_config)
+        projection_id = motorcycle_config.embedding.projection_model_id
+        if projection_id is not None:
+            extra_models.append(projection_id)
+
+        strategies.append(VehicleStrategy(
+            motorcycle_detector, motorcycle_embedder, settings,
+        ))
+
     # Construct the complete pipeline before loading
     # mandatory model artifacts.
     pipeline = VIRSPipeline(
         config=config,
-        strategies=(bicycle,),
+        strategies=tuple(strategies),
     )
 
     # Controlled initialization for runtime readiness.
@@ -452,5 +482,8 @@ def create_virs_pipeline(
             registry.get_model(
                 config.embedding.projection_model_id
             )
+
+        for model_id in extra_models:
+            registry.get_model(model_id)
 
     return pipeline

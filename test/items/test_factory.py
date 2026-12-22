@@ -198,3 +198,29 @@ def expected_model_loaders():
         ))
 
     return loaders
+
+
+def test_motorcycle_shares_registry_and_backbone(registry):
+    from app.items.config import VIRSConfig, MotorcycleConfig, EmbeddingConfig
+    from app.items.extractors.embedding import load_metric_projection
+    from app.items.schemas import ItemCategory
+
+    config = VIRSConfig(
+        embedding=EmbeddingConfig(projection_model_id="findway_motorcycle_reid_v1"),
+        motorcycle=MotorcycleConfig(),
+    )
+    pipeline = create_virs_pipeline(preload_models=True, motorcycle_config=config)
+    assert set(pipeline._strategies) == {ItemCategory.BICYCLE, ItemCategory.MOTORCYCLE}
+    motorcycle = pipeline._strategies[ItemCategory.MOTORCYCLE]
+    bicycle = pipeline._strategies[ItemCategory.BICYCLE]
+    assert motorcycle._embedder._registry is bicycle._embedder._registry
+    assert motorcycle._embedder._registry is registry
+    assert registry.get_model.call_args_list.count(call(config.embedding.model_id)) == 1
+    assert registry.get_model.call_args_list.count(call("findway_motorcycle_reid_v1")) == 1
+    assert call("findway_motorcycle_reid_v1", load_metric_projection) in registry.register_loader.call_args_list
+    motorcycle._detector.detect = Mock(return_value=[])
+    from PIL import Image
+    result = motorcycle.analyze(Image.new("RGB", (40, 40)))
+    assert result.warnings == ("motorcycle_not_detected",)
+    assert motorcycle._detector.detect.call_args.kwargs["class_id"] == 3
+    assert motorcycle._detector.detect.call_args.kwargs["class_name"] == "motorcycle" 

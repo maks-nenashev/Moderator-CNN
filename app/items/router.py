@@ -27,6 +27,8 @@ from starlette.concurrency import run_in_threadpool
 
 from app.items.config import (
     DEFAULT_CONFIG,
+    CATEGORY_CONFIGS,
+    MOTORCYCLE_CONFIG,
     SCHEMA_VERSION,
     SYSTEM_NAME,
     SYSTEM_VERSION,
@@ -68,6 +70,7 @@ router = APIRouter(
 _runtime = VIRSRuntime(
     lambda: create_virs_pipeline(
         preload_models=True,
+        motorcycle_config=MOTORCYCLE_CONFIG,
     )
 )
 
@@ -116,7 +119,7 @@ async def read_image(upload: UploadFile) -> bytes:
 def validate_category(category: ItemCategory) -> None:
     """Expose only implemented retrieval domains."""
 
-    if category != ItemCategory.BICYCLE:
+    if category.value not in CATEGORY_CONFIGS:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail="unsupported_category",
@@ -237,7 +240,7 @@ async def metadata() -> dict:
         "schema_version": SCHEMA_VERSION,
         "device": DEFAULT_CONFIG.runtime.device,
         "offline_mode": DEFAULT_CONFIG.runtime.offline_mode,
-        "supported_categories": ["bicycle"],
+        "supported_categories": list(CATEGORY_CONFIGS),
         "embedding_dimensions": (
             DEFAULT_CONFIG.embedding.dimensions
         ),
@@ -247,11 +250,11 @@ async def metadata() -> dict:
         "max_concurrent_inference": 1,
         "identity_matching_enabled": False,
         "feature_spaces": {
-            "bicycle": {
-                "namespace": DEFAULT_CONFIG.bicycle.feature_namespace,
-                "match_min_similarity":
-                    DEFAULT_CONFIG.bicycle.match_min_similarity,
-            },
+            category: {
+                "namespace": getattr(config, category).feature_namespace,
+                "match_min_similarity": getattr(config, category).match_min_similarity,
+            }
+            for category, config in CATEGORY_CONFIGS.items()
         },
     }
 

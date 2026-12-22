@@ -6,6 +6,7 @@ models or initializing the inference pipeline.
 
 from app.items.config import (
     DEFAULT_CONFIG,
+    CATEGORY_CONFIGS,
     SYSTEM_NAME,
     SYSTEM_VERSION,
 )
@@ -29,7 +30,7 @@ def print_virs_banner() -> None:
         "Embedding": config.embedding.architecture,
         "Dimensions": config.embedding.dimensions,
         "Verification": "SIFT + RANSAC",
-        "Categories": config.bicycle.category,
+        "Categories": ", ".join(CATEGORY_CONFIGS),
         "Device": config.runtime.device.upper(),
         "Offline mode": config.runtime.offline_mode,
         "Concurrency": config.runtime.max_concurrent_inference,

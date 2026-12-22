@@ -1,48 +1,13 @@
-"""
-FindWay VIRS — Bicycle Category Strategy.
+"""FindWay VIRS — Bicycle strategy using shared vehicle processing."""
 
-Responsibilities:
-    - Bicycle-specific detection
-    - Ambiguous object rejection
-    - Category-specific ROI extraction
-    - Global visual feature extraction
-
-No physical identity decisions are made here.
-"""
-
-from __future__ import annotations
-
-import math
-import time
-
-from PIL import Image
-
-from app.items.config import (
-    DEFAULT_CONFIG,
-    VIRSConfig,
-)
-
-from app.items.categories.base import (
-    CategoryResult,
-    CategoryStrategy,
-)
-
+from app.items.config import DEFAULT_CONFIG, VIRSConfig
+from app.items.categories.vehicle import VehicleStrategy
 from app.items.extractors.detector import YOLODetector
 from app.items.extractors.embedding import DINOv2Embedder
 
-from app.items.schemas import (
-    BoundingBox,
-    ItemCategory,
-    ProcessingStatus,
-)
 
-
-# ============================================================
-# BICYCLE CATEGORY STRATEGY
-# ============================================================
-
-class BicycleStrategy(CategoryStrategy):
-    """Category-specific processing for bicycles."""
+class BicycleStrategy(VehicleStrategy):
+    """Preserve the bicycle configuration and existing strategy interface."""
 
     def __init__(
         self,
@@ -50,134 +15,4 @@ class BicycleStrategy(CategoryStrategy):
         embedder: DINOv2Embedder,
         config: VIRSConfig = DEFAULT_CONFIG,
     ) -> None:
-
-        self._detector = detector
-        self._embedder = embedder
-        self._config = config
-
-    # --------------------------------------------------------
-    # CATEGORY IDENTIFIER
-    # --------------------------------------------------------
-
-    @property
-    def category(self) -> ItemCategory:
-        return ItemCategory.BICYCLE
-
-    # --------------------------------------------------------
-    # ROI EXTRACTION
-    # --------------------------------------------------------
-
-    def extract_roi(
-        self,
-        image: Image.Image,
-        bbox: BoundingBox,
-    ) -> Image.Image:
-        """
-        Expand the detected bounding box while preserving
-        image boundaries and original object proportions.
-        """
-
-        padding = self._config.bicycle.roi_padding
-
-        if not math.isfinite(padding) or padding < 0:
-            raise ValueError("Invalid ROI padding")
-
-        if bbox.x2 > image.width or bbox.y2 > image.height:
-            raise ValueError("Bounding box exceeds image")
-
-        box_width = bbox.x2 - bbox.x1
-        box_height = bbox.y2 - bbox.y1
-
-        padding_x = math.ceil(box_width * padding)
-        padding_y = math.ceil(box_height * padding)
-
-        x1 = max(0, bbox.x1 - padding_x)
-        y1 = max(0, bbox.y1 - padding_y)
-
-        x2 = min(image.width, bbox.x2 + padding_x)
-        y2 = min(image.height, bbox.y2 + padding_y)
-
-        if x2 <= x1 or y2 <= y1:
-            raise ValueError("Invalid bicycle ROI")
-
-        return image.crop(
-            (x1, y1, x2, y2)
-        )
-
-    # --------------------------------------------------------
-    # CATEGORY ANALYSIS
-    # --------------------------------------------------------
-
-    def analyze(
-        self,
-        image: Image.Image,
-    ) -> CategoryResult:
-        """Extract independent bicycle visual evidence."""
-
-        settings = self._config.bicycle
-
-        # Stage 1: object detection.
-        started = time.perf_counter()
-
-        detections = self._detector.detect(
-            image=image,
-            category=self.category,
-            class_id=settings.detection_class_id,
-            class_name=settings.detection_class_name,
-        )
-
-        detection_ms = (
-            time.perf_counter() - started
-        ) * 1000
-
-        # No object detected.
-        if not detections:
-            return CategoryResult(
-                status=ProcessingStatus.NOT_DETECTED,
-                warnings=("bicycle_not_detected",),
-                detection_ms=detection_ms,
-            )
-
-        # Multiple objects require explicit selection.
-        if len(detections) > 1:
-            return CategoryResult(
-                status=ProcessingStatus.INSUFFICIENT_EVIDENCE,
-                warnings=("multiple_bicycles_detected",),
-                detection_ms=detection_ms,
-            )
-
-        detection = detections[0]
-
-        # Stage 2: category-specific ROI extraction.
-        started = time.perf_counter()
-
-        roi = self.extract_roi(
-            image,
-            detection.bbox,
-        )
-
-        preprocessing_ms = (
-            time.perf_counter() - started
-        ) * 1000
-
-        # Stage 3: global visual embedding.
-        started = time.perf_counter()
-
-        feature = self._embedder.extract(
-            image=roi,
-            namespace=settings.feature_namespace,
-        )
-
-        embedding_ms = (
-            time.perf_counter() - started
-        ) * 1000
-
-        return CategoryResult(
-            status=ProcessingStatus.PROCESSED,
-            detection=detection,
-            features=(feature,),
-            roi=roi,
-            detection_ms=detection_ms,
-            preprocessing_ms=preprocessing_ms,
-            embedding_ms=embedding_ms,
-        )
+        super().__init__(detector, embedder, config.bicycle)

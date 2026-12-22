@@ -154,8 +154,8 @@ class GeometricConfig:
 # ============================================================
 
 @dataclass(frozen=True, slots=True)
-class BicycleConfig:
-    """Category-specific bicycle retrieval configuration."""
+class VehicleConfig:
+    """Shared vehicle retrieval settings."""
 
     category: str = "bicycle"
 
@@ -175,6 +175,21 @@ class BicycleConfig:
     # Requires experimental calibration.
     identity_threshold: float | None = None
     match_min_similarity: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class BicycleConfig(VehicleConfig):
+    """Bicycle retrieval settings; preserve the existing defaults."""
+
+
+@dataclass(frozen=True, slots=True)
+class MotorcycleConfig(VehicleConfig):
+    """Motorcycle retrieval settings, independent of bicycle."""
+
+    category: str = "motorcycle"
+    detection_class_id: int = 3
+    detection_class_name: str = "motorcycle"
+    feature_namespace: str = "virs.motorcycle.global.v1"
 
 
 # ============================================================
@@ -204,6 +219,8 @@ class VIRSConfig:
     bicycle: BicycleConfig = field(
         default_factory=BicycleConfig
     )
+
+    motorcycle: MotorcycleConfig | None = None
 
 
 # ============================================================
@@ -255,11 +272,16 @@ else:
     raise ValueError("Unsupported VIRS bicycle detector")
 
 
-def _resolve_feature_space(config: VIRSConfig) -> VIRSConfig:
+def _resolve_feature_space(
+    config: VIRSConfig, category: str = "bicycle",
+) -> VIRSConfig:
     """Resolve the feature space from active model artifacts."""
 
     manifest = json.loads(MANIFEST_PATH.read_text())
     models = manifest["models"]
+    settings = getattr(config, category)
+    if settings is None:
+        raise ValueError(f"Missing category settings: {category}")
 
     model_ids = (
         config.detection.model_id,
@@ -279,17 +301,17 @@ def _resolve_feature_space(config: VIRSConfig) -> VIRSConfig:
         "artifacts": artifacts,
         "detection": asdict(config.detection),
         "embedding": asdict(config.embedding),
-        "roi": config.bicycle.roi_padding,
-        "class_id": config.bicycle.detection_class_id,
+        "roi": settings.roi_padding,
+        "class_id": settings.detection_class_id,
     }
 
     digest = hashlib.sha256(
         json.dumps(identity, sort_keys=True).encode()
     ).hexdigest()
 
-    namespace = f"{config.bicycle.feature_namespace}.{digest}"
+    namespace = f"{settings.feature_namespace}.{digest}"
 
-    calibration = manifest.get("calibration", {}).get("bicycle", {})
+    calibration = manifest.get("calibration", {}).get(category, {})
     threshold = calibration.get("match_min_similarity")
 
     if (
@@ -301,12 +323,37 @@ def _resolve_feature_space(config: VIRSConfig) -> VIRSConfig:
 
     return replace(
         config,
-        bicycle=replace(
-            config.bicycle,
+        **{category: replace(
+            settings,
             feature_namespace=namespace,
             match_min_similarity=threshold,
-        ),
+        )},
     )
 
 
 DEFAULT_CONFIG: Final[VIRSConfig] = _resolve_feature_space(_base_config)
+
+
+# Register motorcycle only when its trained artifact has been provisioned.
+# No model loading occurs here; the runtime owns initialization.
+_motorcycle_model_id = "findway_motorcycle_reid_v1"
+_motorcycle_entry = json.loads(MANIFEST_PATH.read_text())["models"].get(
+    _motorcycle_model_id, {}
+)
+MOTORCYCLE_CONFIG: Final[VIRSConfig | None] = (
+    _resolve_feature_space(
+        VIRSConfig(
+            runtime=DEFAULT_CONFIG.runtime,
+            geometric=DEFAULT_CONFIG.geometric,
+            embedding=EmbeddingConfig(projection_model_id=_motorcycle_model_id),
+            motorcycle=MotorcycleConfig(),
+        ),
+        "motorcycle",
+    )
+    if _motorcycle_entry.get("status") == "ready"
+    else None
+)
+
+CATEGORY_CONFIGS: Final[dict[str, VIRSConfig]] = {"bicycle": DEFAULT_CONFIG}
+if MOTORCYCLE_CONFIG is not None:
+    CATEGORY_CONFIGS["motorcycle"] = MOTORCYCLE_CONFIG
