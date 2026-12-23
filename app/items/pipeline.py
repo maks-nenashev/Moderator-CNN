@@ -34,6 +34,7 @@ from app.items.schemas import VerifyPairResponse
 from app.items.categories.base import CategoryStrategy
 from app.items.categories.bicycle import BicycleStrategy
 from app.items.categories.vehicle import VehicleStrategy
+from app.items.categories.full_frame import FullFrameStrategy
 
 from app.items.extractors.detector import (
     YOLODetector,
@@ -396,6 +397,7 @@ def create_virs_pipeline(
     *,
     preload_models: bool = False,
     motorcycle_config: VIRSConfig | None = None,
+    bag_config: VIRSConfig | None = None,
 ) -> VIRSPipeline:
     """
     Build the independent VIRS object graph.
@@ -464,6 +466,30 @@ def create_virs_pipeline(
         strategies.append(VehicleStrategy(
             motorcycle_detector, motorcycle_embedder, settings,
         ))
+
+    if bag_config is not None:
+        settings = bag_config.bag
+
+        if settings is None:
+            raise ValueError("Missing bag settings")
+
+        if bag_config.embedding.model_id != config.embedding.model_id:
+            raise ValueError("Bag strategy requires shared backbone")
+
+        bag_embedder = DINOv2Embedder(registry, bag_config)
+
+        if bag_config.embedding.projection_model_id is not None:
+            extra_models.append(
+                bag_config.embedding.projection_model_id
+            )
+
+        strategies.append(
+            FullFrameStrategy(
+                bag_embedder,
+                ItemCategory.BAG,
+                settings.feature_namespace,
+            )
+        )
 
     # Construct the complete pipeline before loading
     # mandatory model artifacts.

@@ -67,6 +67,20 @@
       "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
       "sha256": "3157ef423148d6973dee2abcde67094ce6eabee097cb1565e42e1b5c02b95550",
       "status": "ready"
+    },
+    "findway_bag_reid_v1": {
+      "version": "2.0.0",
+      "framework": "pytorch",
+      "architecture": "linear_projection",
+      "task": "global_visual_embedding",
+      "checkpoint_type": "trained_metric_projection",
+      "path": "embedding/bag_reid_projection.pt",
+      "dimensions": 384,
+      "native_dimensions": 128,
+      "backbone_model_id": "items_dinov2_vits14",
+      "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "sha256": "234dac9564b94dfe8e9de2a0fd0927c76764a3241b7cfbcdbcc6e6a3e74de5a5",
+      "status": "ready"
     }
   },
   "calibration": {
@@ -77,6 +91,10 @@
     "motorcycle": {
       "namespace": "virs.motorcycle.global.v1.2713f8a8de2d207babe3c10cac942359abdc61c1d6c9169950e39ad1cbdc3137",
       "match_min_similarity": 0.690417
+    },
+    "bag": {
+      "namespace": "virs.bag.global.v1.8382b67cb0411d185d64cfa11fba6348e0cb14508400a40a4a1fbf34050ddb75",
+      "match_min_similarity": 0.50
     }
   }
 }

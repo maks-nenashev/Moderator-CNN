@@ -197,6 +197,14 @@ class MotorcycleConfig(VehicleConfig):
 # ============================================================
 
 @dataclass(frozen=True, slots=True)
+class BagConfig:
+    category: str = "bag"
+    feature_namespace: str = "virs.bag.global.v1"
+    identity_threshold: float | None = None
+    match_min_similarity: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
 class VIRSConfig:
     """Root configuration for FindWay VIRS."""
 
@@ -221,6 +229,7 @@ class VIRSConfig:
     )
 
     motorcycle: MotorcycleConfig | None = None
+    bag: BagConfig | None = None
 
 
 # ============================================================
@@ -289,6 +298,12 @@ def _resolve_feature_space(
         config.embedding.projection_model_id,
     )
 
+    if category == "bag":
+        model_ids = (
+            config.embedding.model_id,
+            config.embedding.projection_model_id,
+        )
+
     artifacts = {
         key: {
             field: models[key].get(field)
@@ -297,13 +312,20 @@ def _resolve_feature_space(
         for key in model_ids if key is not None
     }
 
-    identity = {
-        "artifacts": artifacts,
-        "detection": asdict(config.detection),
-        "embedding": asdict(config.embedding),
-        "roi": settings.roi_padding,
-        "class_id": settings.detection_class_id,
-    }
+    if category == "bag":
+        identity = {
+            "artifacts": artifacts,
+            "embedding": asdict(config.embedding),
+            "extraction": "fullframe",
+        }
+    else:
+        identity = {
+            "artifacts": artifacts,
+            "detection": asdict(config.detection),
+            "embedding": asdict(config.embedding),
+            "roi": settings.roi_padding,
+            "class_id": settings.detection_class_id,
+        }
 
     digest = hashlib.sha256(
         json.dumps(identity, sort_keys=True).encode()
@@ -357,3 +379,29 @@ MOTORCYCLE_CONFIG: Final[VIRSConfig | None] = (
 CATEGORY_CONFIGS: Final[dict[str, VIRSConfig]] = {"bicycle": DEFAULT_CONFIG}
 if MOTORCYCLE_CONFIG is not None:
     CATEGORY_CONFIGS["motorcycle"] = MOTORCYCLE_CONFIG
+
+
+# Independent full-frame bag retrieval.
+_bag_model_id = "findway_bag_reid_v1"
+_bag_entry = json.loads(MANIFEST_PATH.read_text())["models"].get(
+    _bag_model_id, {}
+)
+
+BAG_CONFIG: Final[VIRSConfig | None] = (
+    _resolve_feature_space(
+        VIRSConfig(
+            runtime=DEFAULT_CONFIG.runtime,
+            geometric=DEFAULT_CONFIG.geometric,
+            embedding=EmbeddingConfig(
+                projection_model_id=_bag_model_id
+            ),
+            bag=BagConfig(),
+        ),
+        "bag",
+    )
+    if _bag_entry.get("status") == "ready"
+    else None
+)
+
+if BAG_CONFIG is not None:
+    CATEGORY_CONFIGS["bag"] = BAG_CONFIG

@@ -344,7 +344,10 @@ class AnalyzeResponse(VIRSModel):
                     )
 
         if self.status == ProcessingStatus.PROCESSED:
-            if self.image is None or self.detection is None:
+            if self.image is None or (
+                self.category != ItemCategory.BAG
+                and self.detection is None
+            ):
                 raise ValueError(
                     "Processed response requires image and detection"
                 )

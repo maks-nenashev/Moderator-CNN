@@ -125,9 +125,16 @@ def load_metric_projection(
         "architecture": "linear_projection",
         "input_dimensions": 384,
         "output_dimensions": 128,
-        "detector": "items_yolov8n",
+        "detector": (
+            None
+            if artifact.model_id == "findway_bag_reid_v1"
+            else "items_yolov8n"
+        ),
         "backbone": "items_dinov2_vits14",
     }
+
+    if artifact.model_id == "findway_bag_reid_v1":
+        expected["extraction"] = "fullframe"
 
     for key, value in expected.items():
         if checkpoint.get(key) != value:

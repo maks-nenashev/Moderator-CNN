@@ -29,6 +29,7 @@ from app.items.config import (
     DEFAULT_CONFIG,
     CATEGORY_CONFIGS,
     MOTORCYCLE_CONFIG,
+    BAG_CONFIG,
     SCHEMA_VERSION,
     SYSTEM_NAME,
     SYSTEM_VERSION,
@@ -71,6 +72,7 @@ _runtime = VIRSRuntime(
     lambda: create_virs_pipeline(
         preload_models=True,
         motorcycle_config=MOTORCYCLE_CONFIG,
+        bag_config=BAG_CONFIG,
     )
 )
 
