@@ -398,6 +398,7 @@ def create_virs_pipeline(
     preload_models: bool = False,
     motorcycle_config: VIRSConfig | None = None,
     bag_config: VIRSConfig | None = None,
+    jewelry_config: VIRSConfig | None = None,
 ) -> VIRSPipeline:
     """
     Build the independent VIRS object graph.
@@ -467,26 +468,34 @@ def create_virs_pipeline(
             motorcycle_detector, motorcycle_embedder, settings,
         ))
 
-    if bag_config is not None:
-        settings = bag_config.bag
+    for full_frame_category, full_frame_config in (
+        (ItemCategory.BAG, bag_config),
+        (ItemCategory.JEWELRY, jewelry_config),
+    ):
+        if full_frame_config is None:
+            continue
+
+        settings = getattr(full_frame_config, full_frame_category.value)
 
         if settings is None:
-            raise ValueError("Missing bag settings")
+            raise ValueError(f"Missing {full_frame_category.value} settings")
 
-        if bag_config.embedding.model_id != config.embedding.model_id:
-            raise ValueError("Bag strategy requires shared backbone")
+        if full_frame_config.embedding.model_id != config.embedding.model_id:
+            raise ValueError(
+                f"{full_frame_category.value.capitalize()} strategy requires shared backbone"
+            )
 
-        bag_embedder = DINOv2Embedder(registry, bag_config)
+        full_frame_embedder = DINOv2Embedder(registry, full_frame_config)
 
-        if bag_config.embedding.projection_model_id is not None:
+        if full_frame_config.embedding.projection_model_id is not None:
             extra_models.append(
-                bag_config.embedding.projection_model_id
+                full_frame_config.embedding.projection_model_id
             )
 
         strategies.append(
             FullFrameStrategy(
-                bag_embedder,
-                ItemCategory.BAG,
+                full_frame_embedder,
+                full_frame_category,
                 settings.feature_namespace,
             )
         )

@@ -81,6 +81,20 @@
       "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
       "sha256": "234dac9564b94dfe8e9de2a0fd0927c76764a3241b7cfbcdbcc6e6a3e74de5a5",
       "status": "ready"
+    },
+    "findway_jewelry_reid_v1": {
+      "version": "1.0.0",
+      "framework": "pytorch",
+      "architecture": "linear_projection",
+      "task": "global_visual_embedding",
+      "checkpoint_type": "trained_metric_projection",
+      "path": "embedding/jewelry_reid_projection_v1.pt",
+      "dimensions": 384,
+      "native_dimensions": 128,
+      "backbone_model_id": "items_dinov2_vits14",
+      "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "sha256": "5d058c740d985050158aa6605aed48ed76a3db8875757b5d6c40cc577e5971ec",
+      "status": "ready"
     }
   },
   "calibration": {
@@ -94,7 +108,11 @@
     },
     "bag": {
       "namespace": "virs.bag.global.v1.8382b67cb0411d185d64cfa11fba6348e0cb14508400a40a4a1fbf34050ddb75",
-      "match_min_similarity": 0.50
+      "match_min_similarity": 0.5
+    },
+    "jewelry": {
+      "namespace": "virs.jewelry.global.v1.4e70dad45812b2c55347bfa22357c030b6e22ec4aa1a7ef266708b18b919c7f3",
+      "match_min_similarity": 0.564
     }
   }
 }

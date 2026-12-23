@@ -30,6 +30,7 @@ from app.items.config import (
     CATEGORY_CONFIGS,
     MOTORCYCLE_CONFIG,
     BAG_CONFIG,
+    JEWELRY_CONFIG,
     SCHEMA_VERSION,
     SYSTEM_NAME,
     SYSTEM_VERSION,
@@ -73,6 +74,7 @@ _runtime = VIRSRuntime(
         preload_models=True,
         motorcycle_config=MOTORCYCLE_CONFIG,
         bag_config=BAG_CONFIG,
+        jewelry_config=JEWELRY_CONFIG,
     )
 )
 

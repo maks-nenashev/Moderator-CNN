@@ -74,6 +74,7 @@ class ItemCategory(str, Enum):
     CAR = "car"
     PHONE = "phone"
     BAG = "bag"
+    JEWELRY = "jewelry"
     KEYS = "keys"
     DOCUMENT = "document"
     OTHER = "other"
@@ -345,7 +346,7 @@ class AnalyzeResponse(VIRSModel):
 
         if self.status == ProcessingStatus.PROCESSED:
             if self.image is None or (
-                self.category != ItemCategory.BAG
+                self.category not in (ItemCategory.BAG, ItemCategory.JEWELRY)
                 and self.detection is None
             ):
                 raise ValueError(

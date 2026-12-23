@@ -205,6 +205,12 @@ class BagConfig:
 
 
 @dataclass(frozen=True, slots=True)
+class JewelryConfig(BagConfig):
+    category: str = "jewelry"
+    feature_namespace: str = "virs.jewelry.global.v1"
+
+
+@dataclass(frozen=True, slots=True)
 class VIRSConfig:
     """Root configuration for FindWay VIRS."""
 
@@ -230,6 +236,7 @@ class VIRSConfig:
 
     motorcycle: MotorcycleConfig | None = None
     bag: BagConfig | None = None
+    jewelry: JewelryConfig | None = None
 
 
 # ============================================================
@@ -298,7 +305,7 @@ def _resolve_feature_space(
         config.embedding.projection_model_id,
     )
 
-    if category == "bag":
+    if category in ("bag", "jewelry"):
         model_ids = (
             config.embedding.model_id,
             config.embedding.projection_model_id,
@@ -312,7 +319,7 @@ def _resolve_feature_space(
         for key in model_ids if key is not None
     }
 
-    if category == "bag":
+    if category in ("bag", "jewelry"):
         identity = {
             "artifacts": artifacts,
             "embedding": asdict(config.embedding),
@@ -405,3 +412,30 @@ BAG_CONFIG: Final[VIRSConfig | None] = (
 
 if BAG_CONFIG is not None:
     CATEGORY_CONFIGS["bag"] = BAG_CONFIG
+
+
+# Independent full-frame jewelry retrieval.
+_jewelry_model_id = "findway_jewelry_reid_v1"
+
+_jewelry_entry = json.loads(MANIFEST_PATH.read_text())["models"].get(
+    _jewelry_model_id, {}
+)
+
+JEWELRY_CONFIG: Final[VIRSConfig | None] = (
+    _resolve_feature_space(
+        VIRSConfig(
+            runtime=DEFAULT_CONFIG.runtime,
+            geometric=DEFAULT_CONFIG.geometric,
+            embedding=EmbeddingConfig(
+                projection_model_id=_jewelry_model_id
+            ),
+            jewelry=JewelryConfig(),
+        ),
+        "jewelry",
+    )
+    if _jewelry_entry.get("status") == "ready"
+    else None
+)
+
+if JEWELRY_CONFIG is not None:
+    CATEGORY_CONFIGS["jewelry"] = JEWELRY_CONFIG

@@ -127,13 +127,13 @@ def load_metric_projection(
         "output_dimensions": 128,
         "detector": (
             None
-            if artifact.model_id == "findway_bag_reid_v1"
+            if artifact.model_id in ("findway_bag_reid_v1", "findway_jewelry_reid_v1")
             else "items_yolov8n"
         ),
         "backbone": "items_dinov2_vits14",
     }
 
-    if artifact.model_id == "findway_bag_reid_v1":
+    if artifact.model_id in ("findway_bag_reid_v1", "findway_jewelry_reid_v1"):
         expected["extraction"] = "fullframe"
 
     for key, value in expected.items():
