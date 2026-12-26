@@ -168,7 +168,9 @@ class StartupDashboard:
     def virs_configuration(self) -> None:
 
         from app.items.config import (
+            CATEGORY_CONFIGS,
             DEFAULT_CONFIG,
+            OTHER_CONFIG,
             SYSTEM_VERSION,
         )
 
@@ -188,10 +190,15 @@ class StartupDashboard:
 
         fields = {
             "Version": SYSTEM_VERSION,
-            "Category": config.bicycle.category,
+            "Categories": ", ".join(CATEGORY_CONFIGS),
             "Detector": config.detection.model_id,
             "Descriptor": (
                 f"{config.embedding.dimensions}D"
+            ),
+            "General Visual": (
+                f"{OTHER_CONFIG.embedding.dimensions}D (other, Lazy)"
+                if OTHER_CONFIG is not None
+                else "Disabled"
             ),
             "Device": config.runtime.device.upper(),
             "Initialization": "Lazy",

@@ -31,6 +31,7 @@ from app.items.config import (
     MOTORCYCLE_CONFIG,
     BAG_CONFIG,
     JEWELRY_CONFIG,
+    OTHER_CONFIG,
     SCHEMA_VERSION,
     SYSTEM_NAME,
     SYSTEM_VERSION,
@@ -75,6 +76,7 @@ _runtime = VIRSRuntime(
         motorcycle_config=MOTORCYCLE_CONFIG,
         bag_config=BAG_CONFIG,
         jewelry_config=JEWELRY_CONFIG,
+        other_config=OTHER_CONFIG,
     )
 )
 
@@ -256,6 +258,7 @@ async def metadata() -> dict:
         "feature_spaces": {
             category: {
                 "namespace": getattr(config, category).feature_namespace,
+                "dimensions": config.embedding.dimensions,
                 "match_min_similarity": getattr(config, category).match_min_similarity,
             }
             for category, config in CATEGORY_CONFIGS.items()

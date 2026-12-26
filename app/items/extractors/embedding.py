@@ -51,6 +51,12 @@ class EmbeddingError(RuntimeError):
 # INDEPENDENT LOCAL MODEL LOADER
 # ============================================================
 
+SUPPORTED_DINOV2_ARCHITECTURES: dict[str, int] = {
+    "dinov2_vits14": 384,
+    "dinov2_vitb14_reg": 768,
+}
+
+
 def load_dinov2_model(artifact: ModelArtifact) -> Any:
     """
     Initialize DINOv2 exclusively from local artifacts.
@@ -61,13 +67,16 @@ def load_dinov2_model(artifact: ModelArtifact) -> Any:
     if artifact.framework != "pytorch":
         raise EmbeddingError("Unexpected model framework")
 
-    if artifact.architecture != "dinov2_vits14":
+    expected_dimensions = SUPPORTED_DINOV2_ARCHITECTURES.get(
+        artifact.architecture
+    )
+    if expected_dimensions is None:
         raise EmbeddingError("Unexpected model architecture")
 
     if artifact.task != "global_visual_embedding":
         raise EmbeddingError("Unexpected model task")
 
-    if artifact.dimensions != 384:
+    if artifact.dimensions != expected_dimensions:
         raise EmbeddingError("Unexpected embedding dimensions")
 
     if not artifact.path.is_file():

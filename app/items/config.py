@@ -211,6 +211,14 @@ class JewelryConfig(BagConfig):
 
 
 @dataclass(frozen=True, slots=True)
+class OtherConfig(BagConfig):
+    """Open-world full-frame visual retrieval (DINOv2 ViT-B/14 reg4)."""
+
+    category: str = "other"
+    feature_namespace: str = "virs.other.global.v1"
+
+
+@dataclass(frozen=True, slots=True)
 class VIRSConfig:
     """Root configuration for FindWay VIRS."""
 
@@ -237,6 +245,7 @@ class VIRSConfig:
     motorcycle: MotorcycleConfig | None = None
     bag: BagConfig | None = None
     jewelry: JewelryConfig | None = None
+    other: OtherConfig | None = None
 
 
 # ============================================================
@@ -305,7 +314,9 @@ def _resolve_feature_space(
         config.embedding.projection_model_id,
     )
 
-    if category in ("bag", "jewelry"):
+    full_frame_categories = ("bag", "jewelry", "other")
+
+    if category in full_frame_categories:
         model_ids = (
             config.embedding.model_id,
             config.embedding.projection_model_id,
@@ -319,7 +330,7 @@ def _resolve_feature_space(
         for key in model_ids if key is not None
     }
 
-    if category in ("bag", "jewelry"):
+    if category in full_frame_categories:
         identity = {
             "artifacts": artifacts,
             "embedding": asdict(config.embedding),
@@ -439,3 +450,37 @@ JEWELRY_CONFIG: Final[VIRSConfig | None] = (
 
 if JEWELRY_CONFIG is not None:
     CATEGORY_CONFIGS["jewelry"] = JEWELRY_CONFIG
+
+
+# Independent full-frame open-world visual retrieval (768-dim).
+# Opt-in via VIRS_GENERAL_ENABLED=true to preserve ADR-007 isolation on 8GB sandboxes.
+_general_enabled = (
+    os.getenv("VIRS_GENERAL_ENABLED", "false").lower() == "true"
+)
+_other_model_id = "items_dinov2_vitb14_reg"
+_other_entry = json.loads(MANIFEST_PATH.read_text())["models"].get(
+    _other_model_id, {}
+)
+
+OTHER_CONFIG: Final[VIRSConfig | None] = (
+    _resolve_feature_space(
+        VIRSConfig(
+            runtime=DEFAULT_CONFIG.runtime,
+            geometric=DEFAULT_CONFIG.geometric,
+            embedding=EmbeddingConfig(
+                model_id=_other_model_id,
+                projection_model_id=None,
+                architecture="dinov2_vitb14_reg",
+                dimensions=768,
+                image_size=224,
+            ),
+            other=OtherConfig(),
+        ),
+        "other",
+    )
+    if _general_enabled and _other_entry.get("status") == "ready"
+    else None
+)
+
+if OTHER_CONFIG is not None:
+    CATEGORY_CONFIGS["other"] = OTHER_CONFIG

@@ -399,6 +399,7 @@ def create_virs_pipeline(
     motorcycle_config: VIRSConfig | None = None,
     bag_config: VIRSConfig | None = None,
     jewelry_config: VIRSConfig | None = None,
+    other_config: VIRSConfig | None = None,
 ) -> VIRSPipeline:
     """
     Build the independent VIRS object graph.
@@ -471,6 +472,7 @@ def create_virs_pipeline(
     for full_frame_category, full_frame_config in (
         (ItemCategory.BAG, bag_config),
         (ItemCategory.JEWELRY, jewelry_config),
+        (ItemCategory.OTHER, other_config),
     ):
         if full_frame_config is None:
             continue
@@ -481,9 +483,17 @@ def create_virs_pipeline(
             raise ValueError(f"Missing {full_frame_category.value} settings")
 
         if full_frame_config.embedding.model_id != config.embedding.model_id:
-            raise ValueError(
-                f"{full_frame_category.value.capitalize()} strategy requires shared backbone"
+            if full_frame_category != ItemCategory.OTHER:
+                raise ValueError(
+                    f"{full_frame_category.value.capitalize()} strategy requires shared backbone"
+                )
+            extra_backbone_id = full_frame_config.embedding.model_id
+            registry.register_loader(
+                extra_backbone_id,
+                load_dinov2_model,
             )
+            if extra_backbone_id not in extra_models:
+                extra_models.append(extra_backbone_id)
 
         full_frame_embedder = DINOv2Embedder(registry, full_frame_config)
 

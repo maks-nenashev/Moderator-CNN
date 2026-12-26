@@ -346,7 +346,11 @@ class AnalyzeResponse(VIRSModel):
 
         if self.status == ProcessingStatus.PROCESSED:
             if self.image is None or (
-                self.category not in (ItemCategory.BAG, ItemCategory.JEWELRY)
+                self.category not in (
+                    ItemCategory.BAG,
+                    ItemCategory.JEWELRY,
+                    ItemCategory.OTHER,
+                )
                 and self.detection is None
             ):
                 raise ValueError(

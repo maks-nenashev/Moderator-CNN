@@ -153,6 +153,7 @@ def test_metadata(client):
     assert payload["identity_matching_enabled"] is False
     assert payload["feature_spaces"]["bicycle"] == {
         "namespace": DEFAULT_CONFIG.bicycle.feature_namespace,
+        "dimensions": 384,
         "match_min_similarity": DEFAULT_CONFIG.bicycle.match_min_similarity,
     }
     assert payload["feature_namespace"] == DEFAULT_CONFIG.bicycle.feature_namespace
@@ -507,7 +508,9 @@ def test_motorcycle_metadata_and_routing(client, pipeline, monkeypatch):
     })
     metadata = client.get(f"{BASE_URL}/meta").json()
     assert metadata["feature_spaces"]["motorcycle"] == {
-        "namespace": settings.feature_namespace, "match_min_similarity": None,
+        "namespace": settings.feature_namespace,
+        "dimensions": 384,
+        "match_min_similarity": None,
     }
     assert metadata["feature_namespace"] == DEFAULT_CONFIG.bicycle.feature_namespace
     pipeline.analyze.return_value = AnalyzeResponse(

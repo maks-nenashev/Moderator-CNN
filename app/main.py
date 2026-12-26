@@ -169,10 +169,18 @@ app.add_middleware(
 )
 
 # Register VIRS without loading inference models.
+from app.items.config import OTHER_CONFIG
+
 startup.engine(
     "06 Visual Retrieval",
     "YOLOv8n + DINOv2 + SIFT",
     status="STANDBY",
+)
+
+startup.engine(
+    "07 General Visual",
+    "DINOv2 ViT-B/14 reg4 | 768D",
+    status="STANDBY" if OTHER_CONFIG is not None else "DISABLED",
 )
 
 startup.virs_configuration()

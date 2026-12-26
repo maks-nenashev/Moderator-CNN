@@ -95,6 +95,21 @@
       "backbone_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
       "sha256": "5d058c740d985050158aa6605aed48ed76a3db8875757b5d6c40cc577e5971ec",
       "status": "ready"
+    },
+    "items_dinov2_vitb14_reg": {
+      "version": "1.0.0",
+      "framework": "pytorch",
+      "architecture": "dinov2_vitb14_reg",
+      "task": "global_visual_embedding",
+      "checkpoint_type": "original_pretrained",
+      "path": "embedding/dinov2_vitb14_reg4_pretrain.pth",
+      "source_path": "embedding/dinov2_source",
+      "source_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "dimensions": 768,
+      "sha256": "73182a088cf94833c94b1666d1c99e02fe87e2007bff57b564fb6206e25dba71",
+      "status": "ready",
+      "source_url": "https://github.com/facebookresearch/dinov2.git",
+      "checkpoint_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitb14/dinov2_vitb14_reg4_pretrain.pth"
     }
   },
   "calibration": {
@@ -108,7 +123,7 @@
     },
     "bag": {
       "namespace": "virs.bag.global.v1.8382b67cb0411d185d64cfa11fba6348e0cb14508400a40a4a1fbf34050ddb75",
-      "match_min_similarity": 0.5
+      "match_min_similarity": 0.66
     },
     "jewelry": {
       "namespace": "virs.jewelry.global.v1.4e70dad45812b2c55347bfa22357c030b6e22ec4aa1a7ef266708b18b919c7f3",
