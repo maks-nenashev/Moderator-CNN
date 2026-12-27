@@ -43,11 +43,24 @@ REQUEST_LIMITS = {
 # ============================================================
 
 class VIRSBodyLimitMiddleware:
-    """Bound VIRS request bodies before multipart parsing."""
+    """Bound configured request bodies before multipart parsing."""
 
-    def __init__(self, app: ASGIApp) -> None:
+    def __init__(
+        self,
+        app: ASGIApp,
+        request_limits: dict[str, int] | None = None,
+        capacity_detail: str = "virs_capacity_exceeded",
+    ) -> None:
 
         self.app = app
+
+        self._request_limits = dict(
+            REQUEST_LIMITS
+            if request_limits is None
+            else request_limits
+        )
+
+        self._capacity_detail = capacity_detail
 
         # Independent HTTP admission control.
         # Protects request buffering and downstream processing.
@@ -88,7 +101,7 @@ class VIRSBodyLimitMiddleware:
 
         path = scope.get("path", "").rstrip("/")
 
-        limit = REQUEST_LIMITS.get(path)
+        limit = self._request_limits.get(path)
 
         if limit is None:
             await self.app(scope, receive, send)
@@ -155,7 +168,7 @@ class VIRSBodyLimitMiddleware:
                 receive,
                 send,
                 503,
-                "virs_capacity_exceeded",
+                self._capacity_detail,
                 headers={"Retry-After": "1"},
             )
 

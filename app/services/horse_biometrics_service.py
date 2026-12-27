@@ -3,16 +3,19 @@ import cv2
 import numpy as np
 import torchvision.transforms as T
 from PIL import Image
-from kornia.feature import LoFTR
+import threading
+from app.core.model_registry import ModelRegistry
+
+_LOFTR_INFERENCE_LOCK = threading.RLock()
 
 
 class HorseBiometricsService:
     def __init__(self, match_threshold: int = 15):
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device = ModelRegistry.get_device()
         self.match_threshold = match_threshold
         
-        # Загрузка outdoor-модели LoFTR
-        self.matcher = LoFTR(pretrained="outdoor").to(self.device).eval()
+        # Verified local LoFTR instance from ModelRegistry
+        self.matcher = ModelRegistry.get_loftr()
         
         # Легкое разрешение 384x384 для скорости инференса <100ms
         self.transform = T.Compose([
@@ -30,7 +33,10 @@ class HorseBiometricsService:
 
         input_dict = {"image0": img0, "image1": img1}
 
-        with torch.cuda.amp.autocast(enabled=(self.device == "cuda")):
+        with _LOFTR_INFERENCE_LOCK, torch.amp.autocast(
+            device_type="cuda",
+            enabled=(self.device == "cuda"),
+        ):
             corr = self.matcher(input_dict)
 
         mkpts0 = corr["keypoints0"].cpu().numpy()

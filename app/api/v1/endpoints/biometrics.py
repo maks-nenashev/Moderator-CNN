@@ -10,7 +10,10 @@ from PIL import Image
 
 from app.services.cat_biometrics_service import CatBiometricsService
 from app.services.dog_biometrics_service import DogBiometricsService
-from app.services.horse_cascade_service import HorseCascadeService
+from app.services.horse_cascade_service import (
+    HorseCascadeService,
+    serialize_horse_inference,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -195,6 +198,7 @@ async def get_cat_embedding(file: UploadFile = File(...)):
 # HORSE EMBEDDING & SEARCH ENDPOINTS
 # =====================================================================
 
+@serialize_horse_inference
 def _process_horse_pipeline(image_bytes: bytes, service: HorseCascadeService) -> dict:
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 

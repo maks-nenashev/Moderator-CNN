@@ -1,4 +1,7 @@
 import time
+import logging
+import threading
+from functools import wraps
 import numpy as np
 import torch
 from PIL import Image
@@ -8,6 +11,31 @@ from app.services.horse_pipeline import HorsePipeline
 from app.services.horse_vector_service import HorseVectorService
 
 
+
+# ============================================================
+# SHARED HORSE INFERENCE LOCK
+# ============================================================
+
+HORSE_INFERENCE_LOCK = threading.RLock()
+
+
+def serialize_horse_inference(function):
+    """
+    Serialize access to shared horse inference engines.
+
+    Prevent concurrent use of the same YOLO predictor.
+    The lock is process-local.
+    """
+
+    @wraps(function)
+    def wrapped(*args, **kwargs):
+
+        with HORSE_INFERENCE_LOCK:
+            return function(*args, **kwargs)
+
+    return wrapped
+
+
 class HorseCascadeService:
     def __init__(
         self,
@@ -15,8 +43,33 @@ class HorseCascadeService:
         top_k: int = 3,
         match_threshold: int = 14  # Оптимизировано под Tight Crop
     ):
+
+        # Verify the M01 profile before initializing shared models.
+        from app.services.horse_model_profile import (
+            is_m01_enabled,
+            verify_horse_model_profile,
+            HorseModelProfileError,
+        )
+
+        self.retrieval_model_signatures = None
+
+        if is_m01_enabled():
+
+            try:
+
+                self.retrieval_model_signatures = (
+                    verify_horse_model_profile(detector_path)
+                )
+
+            except (HorseModelProfileError, OSError):
+
+                logging.getLogger(__name__).exception(
+                    "M01 profile rejected; legacy runtime preserved"
+                )
+
         self.pipeline = HorsePipeline(detector_path=detector_path, sam_checkpoint_path=None)
         self.vector_service = HorseVectorService()
+        self._retrieval_service = None
         self.top_k = top_k
         self.match_threshold = match_threshold
         self.gallery_index: List[Dict] = []
@@ -33,6 +86,7 @@ class HorseCascadeService:
 
         return img.crop((cx1, cy1, cx2, cy2))
 
+    @serialize_horse_inference
     def enroll_horse(self, horse_id: str, image_path: str) -> bool:
         img = Image.open(image_path).convert("RGB")
         res = self.pipeline.detector(img, conf=0.50, verbose=False)
@@ -51,6 +105,7 @@ class HorseCascadeService:
         return True
 
     @torch.inference_mode()
+    @serialize_horse_inference
     def search_1_to_n(self, query_image_path: str) -> Dict:
         if not self.gallery_index:
             return {"status": "ERROR", "message": "Галерея пуста"}
@@ -106,3 +161,37 @@ class HorseCascadeService:
                 "loftr": round(t_loftr, 1)
             }
         }
+
+    # ========================================================
+    # VERSIONED EQUINE RETRIEVAL
+    # ========================================================
+
+    @serialize_horse_inference
+    def extract_retrieval(self, image: Image.Image):
+        """
+        Extract Full ROI frozen and M01 embeddings.
+
+        Reuses the existing detector and DINOv2 instance.
+        M01 is initialized lazily through ModelRegistry.
+
+        This path does not modify the legacy gallery
+        and does not return automatic identity decisions.
+        """
+
+        if self._retrieval_service is None:
+
+            from app.core.model_registry import ModelRegistry
+            from app.services.horse_retrieval_service import (
+                HorseRetrievalService,
+            )
+
+            adapter = ModelRegistry.get_equine_metric_adapter()
+
+            self._retrieval_service = HorseRetrievalService(
+                detector=self.pipeline.detector,
+                embedder=self.vector_service.extract_embedding,
+                adapter=adapter,
+            )
+
+        return self._retrieval_service.extract(image)
+

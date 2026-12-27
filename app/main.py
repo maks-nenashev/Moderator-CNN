@@ -168,6 +168,38 @@ app.add_middleware(
     VIRSBodyLimitMiddleware,
 )
 
+
+# ============================================================
+# FINDWAY EQUINE M01 — VERSIONED RETRIEVAL
+# ============================================================
+
+from app.api.v1.endpoints.equine_retrieval import (
+    router as equine_retrieval_router,
+    is_enabled as equine_m01_enabled,
+    MAX_IMAGE_BYTES as EQUINE_MAX_IMAGE_BYTES,
+)
+
+from app.items.middleware import MULTIPART_OVERHEAD_BYTES
+
+if equine_m01_enabled():
+
+    app.include_router(
+        equine_retrieval_router,
+        prefix="/api/v1",
+        tags=["Equine Retrieval"],
+    )
+
+    app.add_middleware(
+        VIRSBodyLimitMiddleware,
+        request_limits={
+            "/api/v1/horse/retrieval/m01": (
+                EQUINE_MAX_IMAGE_BYTES
+                + MULTIPART_OVERHEAD_BYTES
+            ),
+        },
+        capacity_detail="equine_capacity_exceeded",
+    )
+
 # Register VIRS without loading inference models.
 from app.items.config import OTHER_CONFIG
 
