@@ -1,1 +1,38 @@
 tools/
+weights/research_baselines/
+
+
+# Production Docker build context
+# Development environment
+venv/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.git
+**/.git
+.idea/
+.vscode/
+.ruby-lsp/
+
+# Local configuration
+.env
+.env.*
+SNAPSHOT.md
+
+# Training datasets and output artifacts
+datasets/
+data/
+runs/
+debug_horse_crops/
+
+# Training-only weights
+weights/pretrained/
+weights/research_baselines/
+
+# Temporary files
+tmp/
+tmp_*
+deploy.sh
+
+weights/hub/facebookresearch_dinov2_main/

@@ -3,7 +3,7 @@ import requests
 from pathlib import Path
 
 def fix():
-    dest = Path("data/train/explicit")
+    dest = Path("datasets/content_safety/train/explicit")
     dest.mkdir(parents=True, exist_ok=True)
     
     # Используем проверенные тестовые сеты из репозиториев по безопасности

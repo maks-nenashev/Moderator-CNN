@@ -1,0 +1,41 @@
+{
+  "experiment_id": "EXP-003",
+  "experiment": "Controlled runtime initialization",
+  "initial_state": {
+    "state": "not_initialized",
+    "ready": false,
+    "initialization_ms": null,
+    "error_code": null
+  },
+  "ready_state": {
+    "state": "ready",
+    "ready": true,
+    "initialization_ms": 903.6086020059884,
+    "error_code": null
+  },
+  "memory_mib": {
+    "initial_rss": 229.5546875,
+    "ready_rss": 372.80078125,
+    "post_inference_rss": 497.94921875,
+    "initialization_rss_increase": 143.24609375
+  },
+  "inference_ms": {
+    "observations": [
+      1171.0035369978868,
+      135.59928500035312,
+      131.7345409988775,
+      126.96953200065764,
+      131.4069180007209
+    ],
+    "first_inference": 1171.0035369978868,
+    "warm_mean": 131.4275690001523
+  },
+  "limitations": [
+    "Single diagnostic process",
+    "Single input image",
+    "Sequential inference",
+    "RSS is not peak memory",
+    "Full CNN application not loaded"
+  ],
+  "status": "passed"
+}

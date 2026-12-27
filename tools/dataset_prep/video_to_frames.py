@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 def process_videos():
-    src_dir = Path("data/train/violence")
+    src_dir = Path("datasets/content_safety/train/violence")
     print("🎬 Нарезка видео на кадры для обучения...")
     
     # Ищем все видео

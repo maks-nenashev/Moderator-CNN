@@ -1,0 +1,1224 @@
+{
+  "experiment_id": "EXP-006",
+  "experiment": "Cross-domain workload and admission control",
+  "timestamp_utc": "2026-12-20T19:19:47.490282+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "server_pid": 77956,
+    "transport": "real_local_tcp"
+  },
+  "input_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "iterations": 30,
+  "burst_rounds": 5,
+  "burst_size": 4,
+  "vector_tolerance": 0.0001,
+  "summary": {
+    "content_safety_only": {
+      "outcomes": {
+        "ok": 30
+      },
+      "http_statuses": {
+        "200": 30
+      },
+      "accepted_latency_ms": {
+        "count": 30,
+        "mean": 38.23412549973,
+        "median": 38.135311002406524,
+        "minimum": 35.770399001194164,
+        "maximum": 42.860643996391445,
+        "p95": 41.204310401371906,
+        "p99": 42.84437934788002,
+        "sample_stdev": 1.4481636844021972
+      },
+      "rejected_latency_ms": null,
+      "maximum_vector_difference": 0.0
+    },
+    "virs_only": {
+      "outcomes": {
+        "ok": 30
+      },
+      "http_statuses": {
+        "200": 30
+      },
+      "accepted_latency_ms": {
+        "count": 30,
+        "mean": 132.08610986718364,
+        "median": 127.67181749950396,
+        "minimum": 124.9223120030365,
+        "maximum": 195.17694600654067,
+        "p95": 145.92502775376485,
+        "p99": 182.56594771635721,
+        "sample_stdev": 13.25498076725196
+      },
+      "rejected_latency_ms": null,
+      "maximum_vector_difference": 0.0
+    },
+    "mixed_content_safety": {
+      "outcomes": {
+        "ok": 30
+      },
+      "http_statuses": {
+        "200": 30
+      },
+      "accepted_latency_ms": {
+        "count": 30,
+        "mean": 43.22035116783809,
+        "median": 42.999813998903846,
+        "minimum": 38.577019004151225,
+        "maximum": 50.65524500241736,
+        "p95": 49.616635204438346,
+        "p99": 50.55504478310468,
+        "sample_stdev": 3.290771166323934
+      },
+      "rejected_latency_ms": null,
+      "maximum_vector_difference": 0.0
+    },
+    "mixed_virs": {
+      "outcomes": {
+        "ok": 30
+      },
+      "http_statuses": {
+        "200": 30
+      },
+      "accepted_latency_ms": {
+        "count": 30,
+        "mean": 172.56796836615345,
+        "median": 173.32272349813138,
+        "minimum": 164.27313999884063,
+        "maximum": 183.4108559996821,
+        "p95": 180.52791240261283,
+        "p99": 183.3505319406686,
+        "sample_stdev": 4.798041632452459
+      },
+      "rejected_latency_ms": null,
+      "maximum_vector_difference": 0.0
+    },
+    "virs_burst": {
+      "outcomes": {
+        "capacity_rejected": 15,
+        "ok": 5
+      },
+      "http_statuses": {
+        "503": 15,
+        "200": 5
+      },
+      "accepted_latency_ms": {
+        "count": 5,
+        "mean": 139.05826619884465,
+        "median": 138.89652900252258,
+        "minimum": 136.03799399425043,
+        "maximum": 142.21845899737673,
+        "p95": 142.11501899699215,
+        "p99": 142.1977709972998,
+        "sample_stdev": 2.871889499898642
+      },
+      "rejected_latency_ms": {
+        "count": 15,
+        "mean": 5.481956067766684,
+        "median": 5.576255003688857,
+        "minimum": 2.9041220041108318,
+        "maximum": 7.874148002883885,
+        "p95": 7.781236301525496,
+        "p99": 7.855565662612207,
+        "sample_stdev": 1.3885160847270672
+      },
+      "maximum_vector_difference": 0
+    },
+    "recovery": {
+      "outcomes": {
+        "ok": 2
+      },
+      "http_statuses": {
+        "200": 2
+      },
+      "accepted_latency_ms": {
+        "count": 2,
+        "mean": 90.95471749969875,
+        "median": 90.95471749969875,
+        "minimum": 44.21022799942875,
+        "maximum": 137.69920699996874,
+        "p95": 133.02475804994174,
+        "p99": 136.76431720996334,
+        "sample_stdev": 66.10669101748856
+      },
+      "rejected_latency_ms": null,
+      "maximum_vector_difference": 0.0
+    }
+  },
+  "cross_domain_overhead": {
+    "content_safety": {
+      "mean_overhead_percent": 13.041296493477539,
+      "p95_overhead_percent": 20.416128121358756
+    },
+    "virs": {
+      "mean_overhead_percent": 30.648081421790295,
+      "p95_overhead_percent": 23.71278264016312
+    }
+  },
+  "memory_mib": {
+    "initial": {
+      "rss_mib": 1557.65625,
+      "peak_rss_mib": 1557.65625,
+      "threads": 128
+    },
+    "after_warmup": {
+      "rss_mib": 1557.66796875,
+      "peak_rss_mib": 1578.625,
+      "threads": 129
+    },
+    "after_content_safety": {
+      "rss_mib": 1557.6796875,
+      "peak_rss_mib": 1578.625,
+      "threads": 128
+    },
+    "after_virs": {
+      "rss_mib": 1557.703125,
+      "peak_rss_mib": 1582.47265625,
+      "threads": 128
+    },
+    "after_mixed": {
+      "rss_mib": 1557.734375,
+      "peak_rss_mib": 1582.734375,
+      "threads": 128
+    },
+    "after_burst": {
+      "rss_mib": 1584.12890625,
+      "peak_rss_mib": 1584.12890625,
+      "threads": 128
+    },
+    "final": {
+      "rss_mib": 1557.74609375,
+      "peak_rss_mib": 1582.734375,
+      "threads": 128
+    }
+  },
+  "checks": {
+    "regular_requests_successful": true,
+    "burst_responses_valid": true,
+    "every_burst_made_progress": true,
+    "admission_rejection_observed": true
+  },
+  "limitations": [
+    "Single reference image",
+    "Single host and server process",
+    "Client-side concurrency does not prove overlapping inference",
+    "Process peak RSS includes pre-experiment allocations",
+    "No identity accuracy assessment",
+    "No animal biometrics workload"
+  ],
+  "observations": {
+    "content_safety_only": [
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 42.80455900152447,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 42.860643996391445,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.43476899783127,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.6101159999962,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.29668199957814,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.52975400129799,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.307963000785094,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.94489999563666,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.50301300169667,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.14581099868519,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.07724600099027,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.28590199898463,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.12481100612786,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 36.94565700425301,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 35.770399001194164,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 36.7821969994111,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 39.24845100118546,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 39.137268999184016,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.1855559971882,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.4112429965171,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.90018400468398,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.68796699680388,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.89035500085447,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.71095099748345,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.27479400206357,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.21612399769947,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.20007299509598,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.828092998301145,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 37.73660399747314,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.171678002981935,
+        "maximum_vector_difference": 0.0
+      }
+    ],
+    "virs_only": [
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 138.87804000114556,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 131.38844799686922,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.5366900008521,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.38526300381636,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 130.22111399914138,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.88425499456935,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 126.81985800008988,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.99399300274672,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 126.81488899397664,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 126.87615499453386,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 125.7536280027125,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 125.33883200376295,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 128.44573600159492,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 195.17694600654067,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 137.70052100153407,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 125.97599599394016,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.38659800379537,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 126.5101169992704,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.57387400051812,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.17981400055578,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.7697609984898,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 126.74397700175177,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 127.7802309996332,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 138.60360800026683,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 151.69074500590796,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 134.5268639997812,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 128.9089080019039,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 124.9223120030365,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 137.66473500436405,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 125.13138799840817,
+        "maximum_vector_difference": 0.0
+      }
+    ],
+    "mixed_content_safety": [
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.964667000982445,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 41.05943600006867,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 40.02090799622238,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 39.71943700162228,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 46.22642400499899,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 48.76952300401172,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 44.04889899888076,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 46.00804099754896,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 44.730519999575336,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 42.9840709985001,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 46.457291005935986,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 40.91225500451401,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 50.65524500241736,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 44.85972399561433,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 42.689412002800964,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 44.002638998790644,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 46.688606998941395,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 41.43469300470315,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 40.22597300354391,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 38.577019004151225,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 42.61582100298256,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 50.30972700478742,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 39.6178399969358,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 39.622138006961904,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 39.28454800188774,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 44.11403799895197,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 43.01555699930759,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 43.973801999527495,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 43.792898002720904,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 41.22938199725468,
+        "maximum_vector_difference": 0.0
+      }
+    ],
+    "mixed_virs": [
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 164.27313999884063,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 170.2726379953674,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 167.16869599622441,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 165.78008399665123,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 173.63569500594167,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 183.2028420030838,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 176.831069002219,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 183.4108559996821,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 174.25630099751288,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 173.44356700050412,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 176.45218599500367,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 167.1395220037084,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 176.89492600038648,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 175.05081199487904,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 172.37863699847367,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 172.43337800027803,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 177.01839499932248,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 172.09123900101986,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 168.09243299940135,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 168.72116399463266,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 173.72735800017836,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 177.25855400203727,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 166.8768050003564,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 164.41434999433113,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 170.09469100594288,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 175.22276700037764,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 173.26879299798748,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 173.3766539982753,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 173.436989003676,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 170.8145099983085,
+        "maximum_vector_difference": 0.0
+      }
+    ],
+    "virs_burst": [
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 5.576255003688857,
+        "burst_round": 1
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 3.8635399978375062,
+        "burst_round": 1
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 5.492807002156042,
+        "burst_round": 1
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 138.89652900252258,
+        "maximum_vector_difference": 0.0,
+        "burst_round": 1
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 2.9041220041108318,
+        "burst_round": 2
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 136.43709000461968,
+        "maximum_vector_difference": 0.0,
+        "burst_round": 2
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 5.587807005213108,
+        "burst_round": 2
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 4.643767002562527,
+        "burst_round": 2
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 6.823386996984482,
+        "burst_round": 3
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 136.03799399425043,
+        "maximum_vector_difference": 0.0,
+        "burst_round": 3
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 5.58067299425602,
+        "burst_round": 3
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 7.874148002883885,
+        "burst_round": 3
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 142.21845899737673,
+        "maximum_vector_difference": 0.0,
+        "burst_round": 4
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 6.478854003944434,
+        "burst_round": 4
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 4.053630000271369,
+        "burst_round": 4
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 7.741417000943329,
+        "burst_round": 4
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 5.83004600048298,
+        "burst_round": 5
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 141.70125899545383,
+        "maximum_vector_difference": 0.0,
+        "burst_round": 5
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 4.3843469975399785,
+        "burst_round": 5
+      },
+      {
+        "domain": "virs",
+        "outcome": "capacity_rejected",
+        "http_status": 503,
+        "latency_ms": 5.394541003624909,
+        "burst_round": 5
+      }
+    ],
+    "recovery": [
+      {
+        "domain": "content_safety",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 44.21022799942875,
+        "maximum_vector_difference": 0.0
+      },
+      {
+        "domain": "virs",
+        "outcome": "ok",
+        "http_status": 200,
+        "latency_ms": 137.69920699996874,
+        "maximum_vector_difference": 0.0
+      }
+    ]
+  },
+  "status": "passed"
+}

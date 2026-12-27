@@ -1,0 +1,42 @@
+{
+  "experiment_id": "EXP-012B",
+  "experiment": "Persistent image approval lifecycle",
+  "timestamp_utc": "2026-12-20T20:10:37Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "endpoint": "http://127.0.0.1:8001",
+    "database": "PostgreSQL",
+    "storage": "local_disk"
+  },
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "policy_version": "virs_image_gate_v1",
+  "timing_ms": {
+    "first_write_ms": 86.35503800178412,
+    "repeated_write_ms": 78.77320799889276,
+    "revocation_ms": 17.6743250049185
+  },
+  "checks": {
+    "real_moderation": true,
+    "persistence": true,
+    "source_checksum": true,
+    "idempotency": true,
+    "restrictive_transition": true,
+    "denial_preservation": true,
+    "revocation": true,
+    "revocation_idempotency": true,
+    "reactivation_prevention": true,
+    "signature_isolation": true,
+    "cleanup": true
+  },
+  "limitations": [
+    "Single known safe reference image",
+    "Controlled synthetic denial response",
+    "Sequential lifecycle operations",
+    "Transactional development fixtures",
+    "Concurrent database transitions not evaluated",
+    "No server-attested checkpoint provenance",
+    "Retrieval authorization not yet integrated"
+  ],
+  "status": "passed"
+}

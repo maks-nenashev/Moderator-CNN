@@ -1,0 +1,78 @@
+{
+  "experiment_id": "EXP-009",
+  "experiment": "Multi-candidate retrieval integration",
+  "timestamp_utc": "2026-12-20T19:40:28Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "database": "PostgreSQL",
+    "endpoint": "http://127.0.0.1:8001"
+  },
+  "image_sha256": {
+    "original": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+    "resized": "7417603f698c60841995096fec9f512589333147bbae1d53dcc48445a51389d8",
+    "darker": "4fbbfb279dacfd24957ff04c8f8bcd1819c1bee3569d764bc6684bc44c86f872",
+    "rotated": "58e339e7d0c5e6487ec2f641541fbe6cdcae1d5239ed7f36c12999807c9b22cd"
+  },
+  "inference_ms": {
+    "original": 128.9333410022664,
+    "resized": 123.36863100063056,
+    "darker": 125.02058000245597,
+    "rotated": 125.20137899991823
+  },
+  "checks": {
+    "real_inference": true,
+    "cosine_ranking": true,
+    "exact_image_retrieval": true,
+    "eligibility_isolation": true,
+    "model_version_isolation": true,
+    "category_isolation": true,
+    "top_k_limit": true,
+    "source_exclusion": true,
+    "empty_scope": true,
+    "rollback": true,
+    "storage_cleanup": true
+  },
+  "timing_ms": {
+    "retrieval": 7.5523090054048225
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "image": "original",
+      "cosine_similarity": 1.0,
+      "cosine_distance": 0.0
+    },
+    {
+      "rank": 2,
+      "image": "resized",
+      "cosine_similarity": 0.999890506261023,
+      "cosine_distance": 0.00010949373897695125
+    },
+    {
+      "rank": 3,
+      "image": "darker",
+      "cosine_similarity": 0.9973866939544749,
+      "cosine_distance": 0.002613306045525121
+    },
+    {
+      "rank": 4,
+      "image": "rotated",
+      "cosine_similarity": 0.9791430234909128,
+      "cosine_distance": 0.020856976509087244
+    }
+  ],
+  "fixture_count": 7,
+  "valid_candidate_count": 4,
+  "distinct_fixture_things": 2,
+  "limitations": [
+    "Four valid images derived from one reference image",
+    "Synthetic negative controls for database filtering",
+    "No independent physical bicycle identities",
+    "Small candidate gallery",
+    "HNSW index execution not independently verified",
+    "No calibrated identity threshold",
+    "Transactional development fixtures"
+  ],
+  "status": "passed"
+}

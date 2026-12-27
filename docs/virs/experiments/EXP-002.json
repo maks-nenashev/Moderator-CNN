@@ -1,0 +1,55 @@
+{
+  "experiment_id": "EXP-002",
+  "date": "2026-12-20",
+  "system": "FindWay VIRS",
+  "system_version": "1.0.0",
+  "experiment": "Actual Horse Loader Compatibility",
+  "research_questions": ["RQ3", "RQ4", "RQ5"],
+  "hardware": {
+    "cpu": "AMD Ryzen 7 PRO 4750U",
+    "device": "cpu",
+    "torch_intraop_threads": 4,
+    "torch_interop_threads": 1
+  },
+  "model": {
+    "architecture": "dinov2_vits14",
+    "dimensions": 384,
+    "checkpoint_type": "original_pretrained",
+    "checkpoint_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "input": {
+    "image": "datasets/items/bicycle/sample.jpg",
+    "roi_width": 917,
+    "roi_height": 570,
+    "roi_bbox": [42, 287, 959, 857]
+  },
+  "preprocessing": {
+    "horse": "direct_resize_224",
+    "virs": "aspect_ratio_preserving_padding_224"
+  },
+  "memory_mib": {
+    "initial_rss": 300.41,
+    "horse_loaded_rss": 412.97,
+    "combined_rss": 497.88,
+    "incremental_virs_rss": 84.91
+  },
+  "results": {
+    "horse_inference": "passed",
+    "virs_inference": "passed",
+    "independent_model_instances": true,
+    "horse_output_stability": true,
+    "horse_max_absolute_difference": 0.0,
+    "horse_vector_norm": 0.99999997,
+    "virs_vector_norm": 0.99999994,
+    "diagnostic_cosine_similarity": 0.95956743
+  },
+  "limitations": [
+    "Single input image",
+    "Sequential inference only",
+    "RSS is not peak memory",
+    "Full CNN application not loaded",
+    "No retrieval accuracy evaluation",
+    "Diagnostic cosine is not an identity score"
+  ],
+  "status": "passed"
+}

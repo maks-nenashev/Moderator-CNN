@@ -1,0 +1,60 @@
+{
+  "experiment_id": "EXP-012A",
+  "experiment": "Image-level moderation gate integration",
+  "timestamp_utc": "2026-12-20T20:04:15Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "endpoint": "http://127.0.0.1:8001"
+  },
+  "policy_version": "virs_image_gate_v1",
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "requests": 5,
+  "timing_ms": {
+    "mean": 45.49175459978869,
+    "minimum": 39.27026000019396,
+    "maximum": 67.23041399527574
+  },
+  "observations": [
+    {
+      "request": 1,
+      "status": "allowed",
+      "confidence": 99.49,
+      "latency_ms": 67.23041399527574
+    },
+    {
+      "request": 2,
+      "status": "allowed",
+      "confidence": 99.49,
+      "latency_ms": 41.80343599728076
+    },
+    {
+      "request": 3,
+      "status": "allowed",
+      "confidence": 99.49,
+      "latency_ms": 39.27026000019396
+    },
+    {
+      "request": 4,
+      "status": "allowed",
+      "confidence": 99.49,
+      "latency_ms": 39.50093300227309
+    },
+    {
+      "request": 5,
+      "status": "allowed",
+      "confidence": 99.49,
+      "latency_ms": 39.65373000391992
+    }
+  ],
+  "automatic_indexing": false,
+  "persistence_tested": false,
+  "limitations": [
+    "Single known safe reference image",
+    "Sequential local TCP requests",
+    "No real unsafe image evaluation",
+    "No persistent moderation approval",
+    "No server-attested image checksum"
+  ],
+  "status": "passed"
+}

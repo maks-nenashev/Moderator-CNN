@@ -1,0 +1,80 @@
+{
+  "experiment_id": "EXP-017",
+  "experiment": "End-to-end governed visual search API",
+  "timestamp_utc": "2026-12-20T22:36:41Z",
+  "environment": {
+    "rails": "7.0.8.7",
+    "ruby": "3.3.0",
+    "rails_transport": "in_process_integration_session",
+    "cnn_transport": "real_local_tcp",
+    "endpoint": "http://127.0.0.1:8001",
+    "database": "PostgreSQL",
+    "storage": "local_disk"
+  },
+  "category": "bicycle",
+  "image_sha256": "b4f1814ee8fdbae60d5497244092bfe50a529be73262a632d412d02771c39970",
+  "fixture_count": 4,
+  "embedding_dimensions": 384,
+  "indexing_ms": {
+    "a": 398.70236400020076,
+    "b": 271.63508200465003,
+    "c": 270.1088850008091,
+    "d": 269.4933149978169
+  },
+  "observations": {
+    "regional": {
+      "http_status": 200,
+      "status": "completed",
+      "candidate_count": 2,
+      "latency_ms": 2168.512994001503
+    },
+    "country": {
+      "http_status": 200,
+      "status": "completed",
+      "candidate_count": 3,
+      "latency_ms": 2326.8527180043748
+    },
+    "second_country": {
+      "http_status": 200,
+      "status": "completed",
+      "candidate_count": 1,
+      "latency_ms": 859.3563429967617
+    },
+    "post_revocation": {
+      "http_status": 200,
+      "status": "completed",
+      "candidate_count": 1,
+      "latency_ms": 855.5414069996914
+    },
+    "post_unpublication": {
+      "http_status": 200,
+      "status": "no_candidates",
+      "candidate_count": 0,
+      "latency_ms": 195.53329000336817
+    }
+  },
+  "checks": {
+    "real_authentication": true,
+    "feature_flag_protection": true,
+    "real_indexing": true,
+    "real_visual_search": true,
+    "country_isolation": true,
+    "region_isolation": true,
+    "incompatible_geography_rejected": true,
+    "revocation_protection": true,
+    "publication_protection": true,
+    "public_response_contract": true,
+    "cleanup": true
+  },
+  "limitations": [
+    "Single reference image across four experimental records",
+    "No independent physical bicycle identities",
+    "In-process Rails HTTP integration session",
+    "Real TCP transport between Rails and CNN",
+    "Transactional development database fixtures",
+    "Sequential search requests",
+    "No production-scale load evaluation",
+    "No calibrated identity threshold"
+  ],
+  "status": "passed"
+}
