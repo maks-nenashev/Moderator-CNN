@@ -1,131 +1,231 @@
-CNN Moderation & Humanitarian Visual Matching System
-Visual Safety Through Distributed AI Infrastructure
-https://nenashev.net/en/portfolio
+# Moderator-CNN
 
-FindWay uses a multi-layer computer vision architecture designed for scalable visual safety analysis, embedding-based similarity search, and humanitarian coordination workflows.
-![Architecture Diagram](cnn_moderator_2.png)
-The platform combines lightweight CNN moderation models with vector-based visual matching pipelines to support:
+### Computer Vision Infrastructure for Visual Safety and Instance Retrieval
 
-platform safety,
-real-time media analysis,
-humanitarian search operations,
-missing person coordination.
+[FindWay Platform](https://findway.pro) |
+[Engineering Portfolio](https://nenashev.net/en/portfolio)
 
-Unlike traditional moderation systems focused exclusively on content filtering, the architecture was designed around two simultaneous objectives:
+## Overview
 
-maintaining a safe communication environment,
-accelerating humanitarian identification workflows through explainable AI infrastructure.
-Layer 1 — CNN Safety Shield
+Moderator-CNN is a modular computer vision subsystem developed
+for the FindWay humanitarian search and data platform.
 
-The visual safety layer is powered by optimized Convolutional Neural Network (CNN) models designed for:
+The system combines visual content moderation, animal
+re-identification, object instance retrieval, vector similarity
+search, and policy-controlled decision-making within a
+distributed asynchronous architecture.
 
-low-latency inference,
-distributed deployment,
-asynchronous processing pipelines,
-scalable moderation operations.
+The primary engineering objective is to separate machine learning
+inference from application-level decisions, allowing individual
+models, retrieval strategies, and verification pipelines to
+evolve independently.
 
-Core moderation model:
+## System Architecture
 
-EfficientNet-B0
+```mermaid
+flowchart TD
+    A["FindWay Platform"] --> B["Rails · Async Orchestration"]
+    B --> C["FastAPI · Computer Vision Engine"]
 
-The model performs automated detection of:
+    C --> D["Visual Safety"]
+    C --> E["Visual Instance Retrieval"]
 
-NSFW imagery,
-explicit visual material,
-violent content,
-abusive media patterns,
-unsafe uploads.
+    D --> F["EfficientNet-B0"]
 
-The moderation layer operates in real time and integrates directly into FindWay’s distributed asynchronous infrastructure.
+    E --> G["Animal Re-ID"]
+    E --> H["Object Re-ID"]
+    E -.-> I["Human Biometrics · Disabled"]
 
-Primary engineering goals:
+    G --> J["Dogs · Cats · Horses"]
+    H --> K["VIRS · Category-specific Models"]
 
-minimal inference latency,
-production stability,
-scalable deployment,
-reduced moderation overhead.
-Layer 2 — Humanitarian Visual Matching
+    J --> L["Detection · Embeddings · Verification"]
+    K --> L
 
-To support humanitarian search workflows, FindWay integrates an embedding-based visual similarity subsystem built around:
+    M["Equine Metric Adapter · M01"] -.-> L
 
-ArcFace embedding generation,
-vector similarity search,
-pgvector infrastructure,
-nearest-neighbor retrieval pipelines.
+    L --> N["pgvector · Candidate Retrieval"]
+    F --> O["Policy Layer"]
+    N --> O
 
-Instead of storing semantic identity information directly, the system transforms uploaded facial regions into high-dimensional mathematical vector representations optimized for similarity comparison.
+    O --> P["Moderation · Search · Review"]
 
-Visual Processing Flow
-Embedding Generation
+    classDef infra fill:#17365d,stroke:#5684bd,color:#fff
+    classDef ml fill:#115e59,stroke:#2dd4bf,color:#fff
+    classDef policy fill:#37306b,stroke:#a78bfa,color:#fff
+    classDef research fill:#78350f,stroke:#f59e0b,color:#fff
+    classDef disabled fill:#374151,stroke:#9ca3af,color:#fff
 
-Uploaded images are transformed into:
+    class A,B,C,N infra
+    class D,E,F,G,H,J,K,L ml
+    class O,P policy
+    class M research
+    class I disabled
+```
 
-512-dimensional vector embeddings
+The diagram represents the logical system architecture.
+Research components and disabled biometric capabilities
+are distinguished from the operational processing paths.
 
-using ArcFace-based feature extraction.
+## Core Subsystems
 
-Vector Similarity Infrastructure
+| Subsystem | Technologies | Purpose |
+|---|---|---|
+| Visual Safety | EfficientNet-B0 | Image moderation and visual risk assessment |
+| Animal Re-identification | YOLO, DINOv2, local feature matching | Individual animal candidate retrieval |
+| Visual Instance Retrieval System | YOLO, DINOv2, geometric verification | Category-specific object matching |
+| Human Biometrics | ArcFace, 512-dimensional embeddings | Disabled biometric capability |
+| Vector Infrastructure | PostgreSQL, pgvector | Embedding storage and similarity retrieval |
+| Policy Layer | Thresholds, validation rules, abstention | Application-level decision control |
 
-Generated embeddings are stored inside:
+## Visual Content Moderation
 
-pgvector-powered vector search infrastructure
+The visual safety subsystem uses lightweight convolutional
+neural networks to evaluate potentially unsafe media.
 
-allowing scalable nearest-neighbor comparison across large image collections.
+Its responsibilities include:
 
-Similarity Analysis
+- NSFW and explicit-content detection;
+- visual violence assessment;
+- unsafe media classification;
+- generation of moderation signals;
+- integration with asynchronous moderation workflows.
 
-When a newly generated embedding produces a sufficiently close mathematical similarity score relative to an existing search case:
+Model outputs are treated as risk signals rather than
+unconditional application-level decisions.
 
-the system identifies a potential visual correlation,
-calculates similarity confidence,
-triggers automated coordination workflows.
-Automated Humanitarian Coordination
+## Animal Re-identification
 
-If a possible similarity event is detected between:
+The animal recognition subsystem supports dedicated
+processing pipelines for dogs, cats, and horses.
 
-a newly uploaded report,
-and an existing humanitarian search case,
+The architecture combines category-specific detection,
+region-of-interest extraction, visual embeddings,
+candidate retrieval, and optional local geometric
+verification.
 
-the platform automatically generates internal notifications for authorized participants.
+### Equine Re-identification
 
-This supports:
+The equine pipeline integrates:
 
-accelerated coordination,
-faster response workflows,
-real-time humanitarian communication,
-reduced search latency.
-Production Infrastructure
+- YOLOv8 horse-head detection;
+- DINOv2 global visual descriptors;
+- LoFTR local correspondence matching;
+- RANSAC geometric verification;
+- a research-stage residual metric adapter;
+- experimental score-fusion methods.
 
-The system operates on distributed asynchronous infrastructure built around:
+The equine metric adapter contains 24,576 trainable
+parameters and operates on 384-dimensional DINOv2
+representations.
 
-Rails orchestration,
-Docker deployment,
-AWS S3 object storage,
-Hetzner cloud infrastructure,
-scalable processing queues,
-asynchronous AI workers.
+The research evaluates representation adaptation,
+retrieval performance, geometric verification,
+threshold transfer, and selective identity decisions.
 
-The architecture was intentionally designed for:
+Research thresholds are not interpreted as
+universally calibrated production decision rules.
 
-high-load environments,
-concurrent inference operations,
-large-scale media uploads,
-real-time moderation requirements.
-Explainable AI Infrastructure
+## Visual Instance Retrieval System (VIRS)
 
-FindWay avoids opaque “black-box” moderation logic.
+VIRS extends visual retrieval beyond animal recognition
+through independent, category-specific matching pipelines.
 
-Instead, the platform is built around:
+The architecture separates:
 
-explainable processing pipelines,
-threshold-based risk calibration,
-modular CNN systems,
-observable infrastructure,
-policy-controlled automation.
+- object detection;
+- region-of-interest preprocessing;
+- global descriptor extraction;
+- embedding namespace management;
+- vector similarity retrieval;
+- local geometric verification.
 
-![Architecture Diagram](architectura_ai.png)
+Bicycle retrieval is an initial implementation of
+the category-oriented VIRS architecture.
 
-Operational transparency,
-safer deployment,
-adaptive moderation behavior,
-production-grade infrastructure stability.
+Additional object categories can be introduced through
+independent model and pipeline configurations.
+
+## Data Governance and Decision Control
+
+Moderator-CNN separates visual similarity from confirmed
+identity and machine learning scores from policy decisions.
+
+The architecture emphasizes:
+
+- versioned embedding representations;
+- category-specific similarity namespaces;
+- configurable verification thresholds;
+- explicit abstention;
+- controlled model activation;
+- traceable decision signals;
+- reproducible research configurations.
+
+Human facial biometric recognition is disabled.
+The presence of ArcFace-related implementation code
+does not indicate active biometric identification
+of individuals.
+
+## Distributed Infrastructure
+
+| Component | Technology |
+|---|---|
+| Application orchestration | Ruby on Rails |
+| Computer vision services | FastAPI / Python |
+| Deep learning | PyTorch |
+| Computer vision | OpenCV / Kornia / Ultralytics |
+| Vector storage | PostgreSQL / pgvector |
+| Object storage | AWS S3 |
+| Deployment | Docker / Docker Compose |
+| Infrastructure | Hetzner Cloud |
+| Observability | Prometheus / Grafana |
+
+The system follows a modular, CPU-first inference approach,
+with asynchronous application workflows and locally
+managed model checkpoints.
+
+## Scientific Research and Reproducibility
+
+### Cross-domain Equine Re-identification:
+### Metric Adaptation, Geometric Verification and Threshold Transfer
+
+The research investigates the distinction between
+pairwise verification, retrieval quality, geometric
+matching, and cross-domain threshold portability.
+
+The accompanying reproducibility package includes:
+
+- experimental configurations;
+- trained metric adapter checkpoint;
+- evaluation and analysis scripts;
+- pseudonymized development pair scores;
+- external evaluation protocols;
+- statistical bootstrap results;
+- numerical reproducibility checks;
+- SHA-256 integrity verification.
+
+[Equine Re-identification Research Package](research/publications/equine_reid_v1/)
+
+[Reproduction Instructions](research/publications/equine_reid_v1/README.md)
+
+**Manuscript status:** Prepared for journal submission.
+
+## Engineering Principles
+
+- System architecture over isolated model performance.
+- Policy-controlled decisions over unconditional inference.
+- Modular pipelines over monolithic implementations.
+- Reproducibility over undocumented experimentation.
+- Operational stability over unnecessary complexity.
+
+## Author
+
+**Maksym Nenashev**
+
+Systems Engineer | Applied Researcher
+
+Faculty of Social Sciences and Computer Science  
+WSB-NLU, Nowy Sącz, Poland
+
+- [Personal Website](https://nenashev.net)
+- [ORCID](https://orcid.org/0009-0005-6517-7266)
