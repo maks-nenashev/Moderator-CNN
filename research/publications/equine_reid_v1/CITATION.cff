@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research package, cite the associated manuscript and the upstream data and model sources."
+title: "Cross-domain equine re-identification: metric adaptation, geometric verification and threshold transfer — numerical reproducibility package"
+type: software
+authors:
+  - family-names: Nenashev
+    given-names: Maksym
+    orcid: "https://orcid.org/0009-0005-6517-7266"
+version: "1.0.0"
+repository-code: "https://github.com/maks-nenashev/Moderator-CNN"
