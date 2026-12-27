@@ -6,6 +6,8 @@ services:
     container_name: cnn_moderator
     ports:
       - "8001:8000"
+    environment:
+      - VIRS_GENERAL_ENABLED=true
     volumes:
       - ./weights:/app/weights
       - ./data:/app/data
